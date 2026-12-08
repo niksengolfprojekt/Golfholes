@@ -75,6 +75,8 @@ def bygg_sida(meta, kropp, ordmarke):
         # Banrundan och hålrullen på startsidan. three.js laddas bara här.
         skript = ('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>\n'
                   '<script src="/js/start.js" defer></script>\n')
+    elif meta.get("skript") == "utmaningar":
+        skript = '<script src="/js/utmaningar.js" defer></script>\n'
     boka = "" if sokvag.startswith("kontakt/") else '<a class="bokaknapp" href="/kontakt/">Boka en visning</a>\n'
     robots = "" if LANSERAD else '<meta name="robots" content="noindex, nofollow">\n'
     url = DOMAN + "/" + sokvag
