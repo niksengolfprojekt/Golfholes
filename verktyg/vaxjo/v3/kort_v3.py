@@ -3,12 +3,12 @@ import json, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 D='/mnt/project-files/vaxjo/v2/'; D3='/mnt/project-files/vaxjo/v3/'
-import sys; sys.path.insert(0,D3); from finish import finish; F='/mnt/skills/examples/canvas-design/canvas-fonts/'
+import sys; VAR=sys.argv[1] if len(sys.argv)>1 else 'v3'; sys.path.insert(0,D3); from finish import finish; F='/mnt/skills/examples/canvas-design/canvas-fonts/'
 CH=(208,164,109); IV=(244,242,237); INKD=(14,14,13)
 g=json.load(open(D+'v2-h18-geo.json'))
 W,H=1800,2700; k=2700/3072; offx=-120
 bg=Image.open(D+'v2-bg-h18.png').convert('RGB')
-ai=Image.open(D3+'vaxjo-hal18-malad-v3.png').convert('RGB').resize((round(1728*k),2700),Image.LANCZOS)
+ai=Image.open(D3+'vaxjo-hal18-malad-%s.png'%VAR).convert('RGB').resize((round(1728*k),2700),Image.LANCZOS)
 m=Image.open(D+'v2-h18-mask.png').convert('L').resize(ai.size,Image.LANCZOS)
 m=m.point(lambda v:min(255,int(v*1.15))).filter(ImageFilter.GaussianBlur(14))
 # mjuk skugga runt hålet (djup)
@@ -84,4 +84,4 @@ dr.text(((px0+px1)/2,py0+205),'Nordvik',font=G(112),fill=IV,anchor='mm')
 dr.line(((px0+px1)/2-45,py0+290,(px0+px1)/2+45,py0+290),fill=CH,width=2)
 dr.text(((px0+px1)/2,py0+335),'Nordvik-hålet',font=I('Regular',32),fill=IV,anchor='mm')
 dr.text((R,H-60),'Underlag: Ortofoto och Markhöjdmodell ©Lantmäteriet, bearbetat, CC BY 4.0',font=I('Regular',19),fill=(125,125,122),anchor='rs')
-card.save(D3+'vaxjo-hal18-kort-v3.png'); card.save(D3+'vaxjo-hal18-kort-v3.jpg',quality=90); print('ok')
+card.save(D3+'vaxjo-hal18-kort-%s.png'%VAR); card.save(D3+'vaxjo-hal18-kort-%s.jpg'%VAR,quality=90); print('ok')
