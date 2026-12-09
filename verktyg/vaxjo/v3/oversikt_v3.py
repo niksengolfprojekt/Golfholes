@@ -2,11 +2,12 @@
 import json, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
-D='/mnt/project-files/vaxjo/v2/'; D3='/mnt/project-files/vaxjo/v3/'; F='/mnt/skills/examples/canvas-design/canvas-fonts/'
+D='/mnt/project-files/vaxjo/v2/'; D3='/mnt/project-files/vaxjo/v3/'
+import sys; VAR=sys.argv[1] if len(sys.argv)>1 else 'v3'; F='/mnt/skills/examples/canvas-design/canvas-fonts/'
 CH=(208,164,109); IV=(244,242,237); INKD=(14,14,13); MUT=(165,165,165)
 W,H=2400,3000
 bg=Image.open(D+'v2-bg-ov.png').convert('RGB')
-ai=Image.open(D3+'vaxjo-oversikt-malad-v3.png').convert('RGB').resize((W,H),Image.LANCZOS)
+ai=Image.open(D3+'vaxjo-oversikt-malad-%s.png'%VAR).convert('RGB').resize((W,H),Image.LANCZOS)
 ai=ImageEnhance.Contrast(ai).enhance(1.04)
 m=Image.open(D+'v2-ov-mask2.png').convert('L').filter(ImageFilter.MinFilter(7)).filter(ImageFilter.GaussianBlur(12))
 sh=m.filter(ImageFilter.GaussianBlur(45)).point(lambda v:int(v*0.7))
@@ -56,4 +57,4 @@ for half,(a,b) in enumerate([(1,9),(10,18)]):
         dr.text((cx,yy+50),PAR[nr][0],font=fy,fill=col,anchor='ma'); dr.text((cx,yy+100),PAR[nr][1],font=fy,fill=col,anchor='ma')
         dr.text((cx,yy+150),str(GUL[nr]),font=fy,fill=col,anchor='ma')
 dr.text((R,H-50),'Underlag: Ortofoto och Markhöjdmodell ©Lantmäteriet, bearbetat, CC BY 4.0',font=I('Regular',19),fill=(125,125,122),anchor='rs')
-card.save(D3+'vaxjo-oversikt-v3.png'); card.save(D3+'vaxjo-oversikt-v3.jpg',quality=90); print('ok')
+card.save(D3+'vaxjo-oversikt-%s.png'%VAR); card.save(D3+'vaxjo-oversikt-%s.jpg'%VAR,quality=90); print('ok')
