@@ -1,0 +1,23 @@
+# Växjö Golfklubb – referensunderlag inför möte (Eric 2026-12-09: översikt för alla hål + hål 18).
+# Scorekort: vaxjogk.se/banor (hålsidorna, hämtat 2026-12-09). Hål 18 stämmer med Parsona/OSM-kortet (379/289/241).
+# OBS: klubbens hålsidor 1–17 verkar ha blandad numrering mot andra källor – fråga klubben om aktuellt scorekort.
+club: Växjö Golfklubb
+web: https://vaxjogk.se
+contact: 0470-215 15
+kortnamn: Växjö GK
+filnamn: Vaxjo
+bana: Araby
+stil: A
+layout: 3
+paket:
+  avtal: "Referensunderlag, Eric 2026-12-09 (inget avtal): översikt + hål 18"
+  produkter: [halguide]
+  hal: [18]
+tees: [{namn: "Vit", farg: vit}, {namn: "Gul", farg: gul}, {namn: "Blå", farg: bla}, {namn: "Röd", farg: rod}, {namn: "Orange", farg: orange}]
+bbox_sweref99tm: {e_min: 484900, n_min: 6305300, e_max: 487300, n_max: 6307700}   # grov ruta runt golfcore 56.9021, 14.7698
+holes:
+  - hole: 18
+    par: 4
+    index: 1
+    tees: {"Vit": 379, "Gul": 379, "Blå": 289, "Röd": 289, "Orange": 238}
+    geometry: null
