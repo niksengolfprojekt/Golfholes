@@ -78,7 +78,7 @@ S.append(f'''<section class="s" data-n="Er bana och ett räkneexempel">
       <div><span>20 000 kr per hål</span><b><i data-rakna="360000">360 000</i> kr/år</b></div>
       <div><span>25 000 kr per hål</span><b><i data-rakna="450000">450 000</i> kr/år</b></div>
     </div>
-    <p class="liten a" style="--d:700">Om alla 18 hål är sålda. Räkneexempel, inget löfte om försäljning eller pris. Klubben sätter priset och behåller intäkten. Exklusive moms.</p>
+    <p class="liten a" style="--d:700;font-size:13px;font-style:italic">Om alla 18 hål är sålda. Räkneexempel, inget löfte om försäljning eller pris. Klubben sätter priset och behåller intäkten. Exklusive moms.</p>
   </div>
   <div class="hb kb" style="width:720px"><img src="img/oversikt.jpg" alt="Växjö GK:s bana ovanifrån med hålnummer och scorekort"></div>
   <span class="kalla lj" style="left:auto;right:20px">{LM}</span>
