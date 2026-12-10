@@ -14,7 +14,7 @@ def hd(n, lj=False, extra=''):
 prob = ['Mycket av banans värde blir aldrig en intäkt.',
  'Hemsidan gör inte så mycket för sponsorerna som den skulle kunna.',
  'Det blir sällan tid att lägga ut bilder och nyheter.',
- '”Same procedure as last year.” Samma skylt, samma upplägg, samma samtal.',
+ 'Tiden räcker sällan till för att utveckla sponsorsidan, så den blir ungefär som förra året.',
  'Loggan och färgerna ser olika ut på skylt, tröja och hemsida.']
 saljer = [('Hålguide för alla 18 hål', 'Varje hål med riktig form, hinder, längder och PRO:ns råd. I mobilen, på skärmen och i tryck.', 'Varje hål blir något ett företag vill sätta sitt namn på.'),
  ('Sponsormeny', '15–20 sätt att synas hos er, med kort förklaring och pris. Tas fram tillsammans med er.', 'Fler sätt för ett företag att vara med än en skylt.'),
