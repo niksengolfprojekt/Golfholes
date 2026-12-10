@@ -53,8 +53,8 @@ S.append(f'''<section class="s mork" data-n="En fråga">
   {hd(3)}
   <div class="t" style="top:230px;width:1300px">
     <span class="ey a">En fråga</span>
-    <h2 class="a" style="--d:150;font-size:52px;line-height:1.3">Om klubben hade allt på plats för att visa sponsorerna vad de får, och för att fler kunde hjälpa till att sälja. Då har ni förutsättningarna att öka intäkterna från era sponsorer.</h2>
-    <h2 class="a" style="--d:1300;font-size:52px;color:var(--b);margin-top:20px">Vore det intressant?</h2>
+    <h2 class="a" style="--d:150;font-size:56px;line-height:1.3">Tänk om ni kunde visa varje sponsor exakt vad de får, och fler i klubben kunde hjälpa till att sälja.</h2>
+    <h2 class="a" style="--d:1300;font-size:56px;color:var(--b);margin-top:28px">Skulle det göra skillnad för era sponsorintäkter?</h2>
   </div>
 </section>''')
 S.append(f'''<section class="s mork" data-n="Vi gör jobbet">
