@@ -114,7 +114,7 @@ S.append(f'''<section class="s sand" data-n="Det som får klubben att synas">
 </section>''')
 pr = K.split('<section')[19]
 pr = '<section' + pr[:pr.rfind('</section>') + 10]
-pr = pr.replace('<span class="nr">19</span>', '<span class="nr">09</span>').replace('<span>Sponsormeny och sammanställning</span><strong>ingår</strong>', '<span>Sponsormeny, säljstöd och sammanställning</span><strong>ingår</strong>')
+pr = pr.replace('<span class="nr">19</span>', '<span class="nr">09</span>').replace('<span>Sponsormeny och sammanställning</span><strong>ingår</strong>', '<span>Sponsormeny, säljstöd och sammanställning</span><strong>ingår</strong>').replace('<span>Hålguide för alla hål, år 1</span><strong>79 990 kr</strong>','<span>Hålguide och sponsorhål, år 1</span><strong>139 990 kr</strong>').replace('<span>Hemsida med banan i fokus</span><strong>39 990 kr</strong>','<span>Hemsida med banan i fokus</span><strong class="gratis">Kostnadsfritt</strong>').replace('<span>Grafisk profil och manual</span><strong>24 990 kr</strong>','<span>Grafisk profil och manual</span><strong class="gratis">Kostnadsfritt</strong>').replace('<span>Kit för sociala medier</span><strong>19 995 kr</strong>','<span>Kit för sociala medier</span><strong>24 975 kr</strong>')
 S.append(pr)
 S.append(f'''<section class="s mork" data-n="Nästa steg">
   <div class="fb kb"><img src="img/slut.jpg" alt="Banan vid klubbhuset ovanifrån"></div>
@@ -141,6 +141,7 @@ css = '''
 .ig i{width:26px;height:26px;border:1.5px solid var(--g);border-radius:4px;margin-top:7px;position:relative;transition:background .25s}
 .ig.val i{background:var(--g)}
 .ig.val i::after{content:"";position:absolute;left:8px;top:2px;width:7px;height:14px;border:solid var(--e);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pris strong.gratis{color:var(--mb);font-weight:600}
 .tre{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:30px}
 .tre div{border-top:1px solid var(--b);padding-top:16px;font-size:19px;color:var(--e)}
 .tre em{display:block;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--b);margin-bottom:8px}
