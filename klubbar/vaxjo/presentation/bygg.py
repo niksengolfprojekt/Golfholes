@@ -16,7 +16,7 @@ prob = ['Mycket av banans värde blir aldrig en intäkt.',
  'Det blir sällan tid att lägga ut bilder och nyheter.',
  'Tiden räcker sällan till för att utveckla sponsorsidan, så den blir ungefär som förra året.',
  'Loggan och färgerna ser olika ut på skylt, tröja och hemsida.']
-saljer = [('Hålguide för alla 18 hål', 'Varje hål med riktig form, hinder, längder och PRO:ns råd. I mobilen, på skärmen och i tryck.', 'Varje hål blir något ett företag vill sätta sitt namn på.'),
+saljer = [('Alla 18 hål, redo att säljas', 'En hålguide med varje hål i riktig form, längder och PRO:ns råd. Varje hål blir ett färdigt sponsorpaket: hålet bär företagets namn och loggan syns i hålguiden, på hemsidan och på skärmen i klubbhuset. Inlägg i klubbens kanaler och ett färdigt inlägg att dela själv och en egen tröja med hålet tryckt. Skylt vid tee och flagga på green finns som tillval.', 'Varje hål blir något ett företag vill sätta sitt namn på.'),
  ('Sponsormeny', '15–20 sätt att synas hos er, med kort förklaring och pris. Tas fram tillsammans med er.', 'Fler sätt för ett företag att vara med än en skylt.'),
  ('Säljstöd', 'Argument, svar på vanliga invändningar och hur paketen säljs in, steg för steg.', 'Fler kan hjälpa till att sälja. Det hänger inte på en eller två eldsjälar.'),
  ('Sammanställning efter säsongen', 'En rapport till varje sponsor om hur hålet har synts under året.', 'Ett konkret svar på ”Vad fick vi för pengarna?” när avtalet ska förnyas.')]
@@ -101,7 +101,7 @@ S.append(f'''<section class="s" data-n="Det som säljer hålen">
   <div class="t" style="width:1440px;top:130px;gap:16px">
     <span class="ey a">Det här ingår · 1 av 2</span>
     <h2 class="a" style="--d:120">Det som säljer hålen.</h2>
-    <div class="vks">{kort(saljer, 1)}</div>
+    <div class="vks forsta">{kort(saljer, 1)}</div>
   </div>
 </section>''')
 S.append(f'''<section class="s sand" data-n="Det som får klubben att synas">
@@ -151,6 +151,8 @@ css = '''
 .sx2 div{padding:16px 0;border-bottom:1px solid rgba(243,237,226,.2);font-size:19px;color:var(--pg);line-height:1.45}
 .sx2 span{display:block;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--b);margin-bottom:6px}
 .vks{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:20px}
+.vks.forsta{grid-template-columns:1.9fr 1fr 1fr 1fr}
+.vks.forsta .vk:first-child p{font-size:18px;line-height:1.5}
 .vk{background:var(--e);border-top:3px solid var(--g);padding:26px 26px 28px;display:flex;flex-direction:column;gap:12px;box-shadow:0 16px 40px rgba(41,45,40,.08);min-height:430px}
 .s:not(.sand) .vk{background:#FBF8F2}
 .vk em{font-style:normal;font-size:14px;font-weight:600;letter-spacing:.14em;color:var(--b)}
