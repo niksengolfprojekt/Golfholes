@@ -113,10 +113,14 @@ def bygg_sida(meta, kropp, ordmarke):
 </main>
 <footer class="fot">
   <div class="inne">
+    <div class="final">
+      <p class="slogan" aria-hidden="true">Vi skapar värde <em>till varje hål.</em></p>
+      <a class="knapp" href="/kontakt/">Boka en visning</a>
+    </div>
     <div class="topp">
       <div style="display:grid;gap:14px;align-content:start">
         <a class="ordmarke" href="/" aria-label="TACADA, till startsidan">{ordmarke}</a>
-        <p>Vi skapar värde till varje hål.</p>
+        <p class="visuellt-dold">Vi skapar värde till varje hål.</p>
       </div>
       <div><h2>Erbjudandet</h2><ul><li><a href="/golfklubbar/">För golfklubbar</a></li><li><a href="/halsponsorer/">För hålsponsorer</a></li></ul></div>
       <div><h2>Kontakt</h2><ul><li>{{{{epost}}}}</li><li>{{{{ort}}}}</li><li><a href="/kontakt/">Boka en visning</a></li></ul></div>

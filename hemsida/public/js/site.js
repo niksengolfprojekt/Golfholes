@@ -85,4 +85,26 @@
     };
     hal.addEventListener('input', visa); pris.addEventListener('input', visa); visa();
   }
+
+  // Footer takeover: sidan lyfts undan och sidfoten fyller skärmen. Bara när sidfoten får plats.
+  var fot = document.querySelector('.fot'), boka = document.querySelector('.bokaknapp');
+  if (fot) {
+    var passa = function () {
+      fot.classList.remove('takeover');
+      if (fot.offsetHeight <= window.innerHeight) fot.classList.add('takeover');
+      lyft();
+    };
+    var lyft = function () {
+      // Mät mot sidans nederkant: sidfoten står still under sidan medan den lyfts undan.
+      var botten = document.querySelector('main').getBoundingClientRect().bottom;
+      var f = Math.max(0, Math.min(1, (window.innerHeight - botten) / Math.min(fot.offsetHeight, window.innerHeight)));
+      fot.style.setProperty('--f', stilla ? 1 : f.toFixed(3));
+      // Dölj den fasta knappen när hjälten (med egen knapp) eller sidfoten syns.
+      var hj = document.querySelector('.foreefter'), iHjalte = hj && hj.getBoundingClientRect().bottom > window.innerHeight * .35;
+      if (boka) boka.classList.toggle('gomd', f > .25 || !!iHjalte);
+    };
+    addEventListener('scroll', lyft, { passive: true });
+    addEventListener('resize', passa);
+    passa();
+  }
 })();

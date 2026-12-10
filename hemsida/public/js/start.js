@@ -232,26 +232,55 @@
     } else spela();
   }
 
-  // ---------------- Skylten byggs ----------------
-  var bygge = document.getElementById('skyltbygge');
-  if (bygge) {
-    var plattor = [].slice.call(bygge.querySelectorAll('.platta'));
-    var rader = [].slice.call(bygge.querySelectorAll('li'));
-    // Varje platta kommer från sitt håll och landar på stolparna.
-    var fran = [{ x: 0, y: -70, r: -8 }, { x: 60, y: 0, r: 6 }, { x: 0, y: 70, r: 4 }];
-    function bygg() {
-      if (!synlig(bygge)) return;
-      var f = framsteg(bygge);
-      plattor.forEach(function (pl, i) {
-        var t = Math.max(0, Math.min(1, (f - .06 - i * .27) / .2));
-        if (stilla) t = t > 0 ? 1 : 0;
-        var e = 1 - Math.pow(1 - t, 3), o = fran[i];
-        pl.style.opacity = Math.min(1, t * 2.5);
-        pl.style.transform = 'translate(' + (o.x * (1 - e)) + 'vw,' + (o.y * (1 - e)) + 'vh) rotate(' + (o.r * (1 - e)) + 'deg)';
-      });
-      var aktivRad = Math.max(0, Math.min(2, Math.floor((f - .06) / .27)));
-      rader.forEach(function (r, i) { r.classList.toggle('pa', i <= aktivRad); });
+  // ---------------- Före/efter-hjälten ----------------
+  // Kortet börjar i den stela gamla banguiden, glider själv över till TACADA-versionen
+  // och stannar på mitten. Sedan drar besökaren själv (mus, finger eller piltangenter).
+  var jam = document.querySelector('.jamfor');
+  if (jam) {
+    var reg = jam.querySelector('.reglage'), animerar = null;
+    function satt(x) {
+      x = Math.max(0, Math.min(100, x));
+      jam.style.setProperty('--x', x + '%');
+      jam.style.setProperty('--of', x > 12 ? 1 : 0);
+      jam.style.setProperty('--oe', x < 88 ? 1 : 0);
+      jam.style.setProperty('--hv', x > 0.5 && x < 99.5 ? 1 : 0);
+      reg.value = Math.round(x);
     }
-    addEventListener('scroll', bygg, { passive: true }); addEventListener('resize', bygg); bygg();
+    function stopp() { if (animerar) { cancelAnimationFrame(animerar); animerar = null; } }
+    function glid(fran, till, ms, sedan) {
+      var t0 = performance.now(), e = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      (function ruta(nu) {
+        var t = Math.min(1, (nu - t0) / ms);
+        satt(fran + (till - fran) * e(t));
+        if (t < 1) animerar = requestAnimationFrame(ruta); else { animerar = null; if (sedan) sedan(); }
+      })(t0);
+    }
+    function franPekare(ev) {
+      var r = jam.getBoundingClientRect();
+      satt((ev.clientX - r.left) / r.width * 100);
+    }
+    var drar = false, startX = 0, startY = 0, last = false;
+    jam.addEventListener('pointerdown', function (ev) {
+      stopp(); drar = true; startX = ev.clientX; startY = ev.clientY; last = ev.pointerType === 'mouse';
+      if (last) { franPekare(ev); jam.setPointerCapture(ev.pointerId); }
+    });
+    jam.addEventListener('pointermove', function (ev) {
+      if (!drar) return;
+      if (!last) {
+        // På mobil: lås först när rörelsen är tydligt i sidled, annars får sidan scrolla.
+        if (Math.abs(ev.clientX - startX) < 8 || Math.abs(ev.clientX - startX) < Math.abs(ev.clientY - startY)) return;
+        last = true; try { jam.setPointerCapture(ev.pointerId); } catch (e) {}
+      }
+      franPekare(ev);
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { jam.addEventListener(n, function (ev) { if (drar && !last && ev.type === 'pointerup' && Math.abs(ev.clientX - startX) < 8 && Math.abs(ev.clientY - startY) < 8) franPekare(ev); drar = false; last = false; }); });
+    reg.addEventListener('input', function () { stopp(); satt(+reg.value); });
+    if (stilla) satt(50);
+    else {
+      satt(100);
+      var img = jam.querySelector('.efter img');
+      var kor = function () { setTimeout(function () { glid(100, 0, 2600, function () { setTimeout(function () { if (!drar) glid(0, 24, 1100); }, 700); }); }, 900); };
+      if (img.complete) kor(); else { img.addEventListener('load', kor); img.addEventListener('error', function () { satt(50); }); }
+    }
   }
 })();
