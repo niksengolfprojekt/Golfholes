@@ -45,7 +45,7 @@ S.append(f'''<section class="s" data-n="Känner ni igen er?">
     <span class="ey a">Det som håller intäkterna tillbaka</span>
     <h2 class="a" style="--d:120;font-size:52px">Saker som klubbar upplever.</h2>
     <div class="igl">{rows}</div>
-    <h3 class="steg" style="color:var(--mb);font-size:36px;margin-top:14px">Känns någon av dessa igen?</h3>
+    <h3 class="steg" style="color:#5A4426;font-size:48px;margin-top:34px;text-align:center">Känns någon av dessa igen?</h3>
   </div>
 </section>''')
 S.append(f'''<section class="s mork" data-n="En fråga">
