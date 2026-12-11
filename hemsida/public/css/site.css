@@ -694,3 +694,14 @@ main{position:relative;z-index:1;background:var(--elfenben);box-shadow:0 30px 60
 .igrad i{width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:#ccc}
 .igrad i:first-of-type{margin-left:auto}.igrad i:last-of-type{margin-right:auto;margin-left:0}
 .igrad i.pa{background:#3897f0}
+/* Huvudmenyn: klubbpaketets delar under Golfklubbar */
+.meny .med-delar{position:relative}
+.meny .med-delar>a::after{content:"";display:inline-block;width:5px;height:5px;margin-left:8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+.meny .inne-i>a{border-bottom-color:currentColor}
+.meny .delmeny{position:absolute;left:-22px;top:100%;display:grid;gap:0;min-width:230px;padding:14px 0;margin-top:10px;background:var(--tallgron);box-shadow:0 22px 40px -20px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.meny .delmeny::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.meny .med-delar:hover .delmeny,.meny .med-delar:focus-within .delmeny{opacity:1;visibility:visible;transform:none}
+.meny .delmeny a{display:block;padding:9px 22px;color:var(--elfenben);border:0;font-size:12px}
+.meny .delmeny a:hover,.meny .delmeny a[aria-current=page]{color:var(--brons)}
+.mobilmeny li.del-i-meny a{padding:10px 0 10px 18px;font-family:var(--text);font-size:15px;letter-spacing:.04em;text-transform:none;color:var(--pa-gront)}
+.mobilmeny[open] ul{max-height:calc(100svh - 70px);overflow-y:auto}

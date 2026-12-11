@@ -28,6 +28,16 @@ BOLAG = {
 }
 # ------------------------------------------------------------------------------------
 
+# Eric 2026-12-11: varje del i klubbpaketet ska synas i menyn.
+DELAR = [
+    ("golfklubbar/halguider/", "Hålguider"),
+    ("golfklubbar/skyltar/", "Skyltar på tee"),
+    ("golfklubbar/sponsormeny/", "Sponsormeny"),
+    ("golfklubbar/profil/", "Grafisk profil"),
+    ("golfklubbar/hemsida/", "Hemsida"),
+    ("golfklubbar/sociala-medier/", "Sociala medier"),
+]
+
 MENY = [
     ("golfklubbar/", "Golfklubbar"),
     ("halsponsorer/", "Hålsponsorer"),
@@ -64,9 +74,19 @@ def ersatt(text):
 
 def bygg_sida(meta, kropp, ordmarke):
     sokvag = meta["sokvag"]
-    meny = "".join(
-        f'<li><a href="/{u}"{" aria-current=\"page\"" if sokvag == u else ""}>{n}</a></li>' for u, n in MENY
-    )
+    def lank(u, n):
+        return f'<li><a href="/{u}"{" aria-current=\"page\"" if sokvag == u else ""}>{n}</a></li>'
+    delar = "".join(lank(u, n) for u, n in DELAR)
+    meny = mobil = ""
+    for u, n in MENY:
+        if u == "golfklubbar/":
+            inne = " inne-i" if sokvag.startswith("golfklubbar/") else ""
+            meny += (f'<li class="med-delar{inne}"><a href="/{u}"{" aria-current=\"page\"" if sokvag == u else ""}>{n}</a>'
+                     f'<ul class="delmeny">{delar}</ul></li>')
+            mobil += lank(u, n) + delar.replace("<li>", '<li class="del-i-meny">')
+        else:
+            meny += lank(u, n)
+            mobil += lank(u, n)
     ljus = meta.get("huvud") == "ljus"
     over = meta.get("huvud") == "over"
     skript = ""
@@ -107,7 +127,7 @@ def bygg_sida(meta, kropp, ordmarke):
   <div class="inne">
     <a class="ordmarke" href="/" aria-label="TACADA, till startsidan">{ordmarke}</a>
     <nav class="meny" aria-label="Huvudmeny"><ul>{meny}</ul></nav>
-    <details class="mobilmeny"><summary>Meny</summary><ul>{meny}</ul></details>
+    <details class="mobilmeny"><summary>Meny</summary><ul>{mobil}</ul></details>
   </div>
 </header>
 <main id="innehall">
