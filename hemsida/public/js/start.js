@@ -279,8 +279,14 @@
     else {
       satt(100);
       var img = jam.querySelector('.efter img');
-      var kor = function () { setTimeout(function () { glid(100, 0, 2600, function () { setTimeout(function () { if (!drar) glid(0, 24, 1100); }, 700); }); }, 900); };
-      if (img.complete) kor(); else { img.addEventListener('load', kor); img.addEventListener('error', function () { satt(50); }); }
+      var kor = function () { setTimeout(function () { if (drar) return; glid(100, 0, 2600, function () { setTimeout(function () { if (!drar) glid(0, 24, 1100); }, 700); }); }, 400); };
+      // Spela när kortet kommer in i bild (det ligger en bit ner på sidan).
+      var vantaPaSikt = function () {
+        if (!('IntersectionObserver' in window)) return kor();
+        var io2 = new IntersectionObserver(function (p) { if (p[0].isIntersecting) { io2.disconnect(); kor(); } }, { threshold: .6 });
+        io2.observe(jam);
+      };
+      if (img.complete) vantaPaSikt(); else { img.addEventListener('load', vantaPaSikt); img.addEventListener('error', function () { satt(50); }); }
     }
   }
 })();

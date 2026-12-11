@@ -99,8 +99,8 @@
       var botten = document.querySelector('main').getBoundingClientRect().bottom;
       var f = Math.max(0, Math.min(1, (window.innerHeight - botten) / Math.min(fot.offsetHeight, window.innerHeight)));
       fot.style.setProperty('--f', stilla ? 1 : f.toFixed(3));
-      // Dölj den fasta knappen när hjälten (med egen knapp) eller sidfoten syns.
-      var hj = document.querySelector('.foreefter'), iHjalte = hj && hj.getBoundingClientRect().bottom > window.innerHeight * .35;
+      // Dölj den fasta knappen när före/efter-kortet (med egen knapp) eller sidfoten syns.
+      var hj = document.querySelector('.foreefter'), rh = hj && hj.getBoundingClientRect(), iHjalte = rh && rh.top < window.innerHeight * .5 && rh.bottom > window.innerHeight * .5;
       if (boka) boka.classList.toggle('gomd', f > .25 || !!iHjalte);
     };
     addEventListener('scroll', lyft, { passive: true });
