@@ -313,7 +313,8 @@ def sida(meta: dict, kropp: str, f: dict) -> str:
 <header class="huvud">
   <div class="inne">
     <a class="marke" href="/" aria-label="{e(f["namn"])}, till startsidan">
-      <img src="/img/sigill-96.png" width="48" height="48" alt="">
+      <img class="marke-symbol" src="/img/symbol-ljus-100.png" srcset="/img/symbol-ljus-200.png 2x" width="40" height="45" alt="">
+      <img class="marke-sigill" src="/img/sigill-farg-240.png" srcset="/img/sigill-farg-360.png 1.5x" width="120" height="120" alt="">
       <span>Glasrikets <em>Golfklubb</em></span>
     </a>
     <nav class="meny" aria-label="Huvudmeny"><ul>{stor_meny}</ul></nav>

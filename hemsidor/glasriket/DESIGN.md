@@ -23,12 +23,12 @@ Registrerad i `hemsidor/designregister.yaml` (riktning `arstiderna`, toppbild `g
 | Knapp och vald hålsiffra | glöd `#D9A441` |
 
 ## Startsidan, avsnitt för avsnitt
-1. **Entrén (helskärm, Eric 2026-10-31):** glaskulan med guldring öppnas till helbild (1,9 s, startar först när
-   bilden är laddad), ett ljusskimmer drar genom glaset, bilden andas ut och glider långsammare än sidan vid skroll.
-   Sedan vita sigillet, rubriken "Nära Växjö. Djupt i skogen.",
-   en mening plus "Välkommen hem. Eller välkommen hit." (medlem och gäst), "Boka starttid" och "Se banan".
-   Ingen versalrad, inga textskuggor, ingen sifferrad. Sidhuvudet är genomskinligt över entrén och sigillet i
-   huvudet syns först när man skrollat förbi. Bilden byts mot klubbens eget foto i `forbered.py` (STAMNINGSBILD).
+0. **Öppningen (Eric 2026-12-11):** första besöket per flik börjar på en djupglasblå sida med bara sigillet.
+   Kristallkulan fylls med banan och växer till entrén. Hoppas över vid klick och vid `prefers-reduced-motion`.
+1. **Entrén (helskärm, Eric 2026-10-31, låst 2026-11-01):** kulan öppnas till helbild, ett ljusskimmer drar genom
+   glaset och bilden glider långsammare än sidan. Rubriken "Nära Växjö. Djupt i skogen.", ingressen om
+   björkarna, "Boka starttid" och "Se banan". Ingen "Välkommen hem"-rad (struken), ingen versalrad, inga
+   textskuggor. Bilden byts mot klubbens eget foto i `forbered.py` (STAMNINGSBILD).
 2. **Banan:** rubrik, en mening som byts efter årstid och "Se alla 18 hål" bredvid kartan. Siffrorna tänds en
    efter en (hål 1–18) direkt, så att man förstår att de går att trycka på. Tryck på ett hål: hålbilden (samma årstid),
    par, längd och rubrik visas under knapparna; andra trycket går till hålet. Under hålet en ruta för hålsponsorns logga.
@@ -52,7 +52,7 @@ de syns. Allt stängs av med `prefers-reduced-motion`.
 
 ## Bilder
 Bara riktiga hål och riktiga vyer. Kartan och hålbilderna bygger på Lantmäteriets data; ytan är målad, formen
-aldrig ändrad. Inga personer. Lantmäteriet-raden och "Vissa bilder är visualiseringar" står i sidfoten.
+aldrig ändrad. Inga personer. Lantmäteriet-raden står i sidfoten. Ingen AI-rad eller "visualiseringar"-rad någonstans.
 
 ## Historik
 - v1 standardmall – fälld i mätt kontroll.
@@ -63,3 +63,20 @@ aldrig ändrad. Inga personer. Lantmäteriet-raden och "Vissa bilder är visuali
 - 2026-10-30 (Eric): ny entré överst. Första försöket (helbild, versalrad, två knappar) fälldes i smakgranskningen som
   standardmall; ersatt av glaskulan. Banöversikten flyttad till avsnitt 2.
 - 2026-10-31 (Eric: hero som täcker hela skärmen, med effekt): glaskulan öppnas till helbild i stället för att stå kvar.
+
+## Logga (Eric 2026-12-12)
+- Startsidan: hela sigillet i originalfärg (mörk-botten-versionen på en nattblå skiva), stort uppe till vänster
+  över entrén (`.marke-sigill`, 92 px mobil, 128 px dator). Inget litet vitt sigill i entrén.
+- Överallt annars i sidhuvudet: bara bägaren och bollen, utan ringen (`img/symbol-ljus-*.png`), eftersom ringens
+  text inte går att läsa i liten storlek. Sidfoten behåller hela sigillet (96 px).
+- Källfiler: `/mnt/project-files/glasriket/logo-fornyad/sigill/smaland/`.
+
+## Läget 2026-12-11/12
+- Allt innehåll från gamla glasriketsgk.se (97 sidor, 340 nyheter, arkivfiler) finns med; menyn ligger i
+  `innehall/struktur.yaml` och följer den gamla strukturen med flit (äldre medlemmar hittar).
+- Toppraden: banstatus, telefon och knappen "Större text"; brödtext 18 px.
+- Alla sponsorloggor i en färg, ljusa på mörka plattor (`bygg.enfargslogga`).
+- Hålkorten är nattblå plattor; `_frilagg` i `bygg.py` tar bort inbakad bakgrund i målade hålbilder.
+- Seniorgolf är en egen stor ruta bland vägarna in på startsidan.
+- Länken till de gamla hålfilmerna på YouTube är borttagen tills nya filmer finns.
+- Profilfärger: Djupglas, Sand, Glöd, Skog (sponsorband).
