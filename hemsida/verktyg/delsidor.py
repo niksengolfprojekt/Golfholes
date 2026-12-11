@@ -28,12 +28,15 @@ def jamfor(klass, fore, efter, caption, vila=50):
       <figcaption class="visuellt-dold">{caption}</figcaption>
     </figure>'''
 def sida(nr, slug, titel, beskr, h1, ingress, figur, h2, punkter, cta_h, cta_p):
+    extra_fil=Path(__file__).resolve().parent/'delsidor_extra'/f'{slug}.html'
+    extra=extra_fil.read_text(encoding='utf-8')+'\n' if extra_fil.exists() else ''
+    skript='skript: hal\n' if slug=='halguider' else ''
     pu="".join(f"<li><b>{b}</b><span>{s}</span></li>" for b,s in punkter)
     text=f'''<!--
 titel: {titel} · TACADA
 beskrivning: {beskr}
 sokvag: golfklubbar/{slug}/
--->
+{skript}-->
 <section class="sidhjalte delhjalte">
   <canvas class="topo" data-kulle="0.86,0.3" aria-hidden="true"></canvas>
   <div class="inne">
@@ -50,6 +53,7 @@ sokvag: golfklubbar/{slug}/
   </div>
 </section>
 
+{extra}
 <section class="sek sand">
   <div class="inne">
     <div class="rubrikgrupp"><h2>{h2}</h2></div>
@@ -89,7 +93,7 @@ sida(21,"halguider","Hålguider","Hålguider för golfklubbar: varje hål med l�
  "Vill ni se ett av era egna hål?", CTA_P)
 
 # ---- 2 Skyltar
-skylt_fore='''<div class="ute">
+skylt_fore='''<div class="utomhus">
   <div class="bradd"><b>HÅL 7</b><span>PAR 4 &nbsp;·&nbsp; HCP 5</span><img src="/img/fore-efter/hal-07-fore.webp" alt="" width="587" height="1600" loading="lazy"><em>Gul 341 m</em><em>Röd 298 m</em>
     <span class="st st1">NORDVIK <small>Bil &amp; Däck AB</small></span>
     <span class="st st2">BERGS RÖR</span>
@@ -98,7 +102,7 @@ skylt_fore='''<div class="ute">
   </div>
   <i class="stolpe s1"></i><i class="stolpe s2"></i>
 </div>'''
-skylt_efter='''<div class="ute snygg">
+skylt_efter='''<div class="utomhus snygg">
   <div class="plattor">
     <div class="pl p1"><small>Hål 7</small><b>Nordvik-hålet</b></div>
     <div class="pl p2"><img src="/img/fore-efter/hal-07-efter.webp" alt="" width="587" height="1600" loading="lazy"><div><b>7</b><span>Par 4 · Index 5</span><span class="l"><i></i>372 <i></i>341 <i></i>298</span><p>Sikta mot vänsterkanten, bollen rullar in mot mitten.</p></div></div>
@@ -218,7 +222,8 @@ some_fore='''<div class="telefonbord"><div class="telefon">
 </div></div>'''
 some_efter='''<div class="telefonbord"><div class="telefon">
   <div class="ighuvud"><i class="mono">E</i><b>ekbackagk</b></div>
-  <div class="igbild ny"><img src="/img/fore-efter/hal-07-efter.webp" alt="" width="587" height="1600" loading="lazy"><div class="igplatta"><small>Hål 7</small><b>Nordvik-hålet</b></div></div>
+  <div class="igbild ny"><img src="/img/banrunda/tee-900.webp" alt="" loading="lazy"><span class="ignr">7</span><div class="igplatta"><small>Hål 7 presenteras av</small><b>Nordvik-hålet</b></div></div>
+  <div class="igrad"><span>&#9825;</span><span>&#9675;</span><span>&#10148;</span><i></i><i class="pa"></i><i></i></div>
   <p class="igtext"><b>ekbackagk</b> Hål 7 har fått ett namn. Tack Nordvik för att ni är med oss säsongen 2027.</p>
 </div></div>'''
 sida(26,"sociala-medier","Sociala medier","Sociala medier för golfklubbar: färdiga inlägg i klubbens stil, med plats för sponsorerna.",

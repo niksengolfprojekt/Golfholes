@@ -31,7 +31,6 @@ BOLAG = {
 MENY = [
     ("golfklubbar/", "Golfklubbar"),
     ("halsponsorer/", "Hålsponsorer"),
-    ("om/", "Om oss"),
     ("kontakt/", "Kontakt"),
 ]
 
@@ -75,6 +74,9 @@ def bygg_sida(meta, kropp, ordmarke):
         # Banrundan och hålrullen på startsidan. three.js laddas bara här.
         skript = ('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>\n'
                   '<script src="/js/start.js" defer></script>\n')
+    elif meta.get("skript") == "hal":
+        # Hålrullen och slag för slag på hålguidesidan, utan three.js.
+        skript = '<script src="/js/start.js" defer></script>\n'
     boka = "" if sokvag.startswith("kontakt/") else '<a class="bokaknapp" href="/kontakt/">Boka en visning</a>\n'
     robots = "" if LANSERAD else '<meta name="robots" content="noindex, nofollow">\n'
     url = DOMAN + "/" + sokvag
@@ -124,7 +126,7 @@ def bygg_sida(meta, kropp, ordmarke):
       </div>
       <div><h2>Erbjudandet</h2><ul><li><a href="/golfklubbar/">För golfklubbar</a></li><li><a href="/halsponsorer/">För hålsponsorer</a></li></ul></div>
       <div><h2>Kontakt</h2><ul><li>{{{{epost}}}}</li><li>{{{{ort}}}}</li><li><a href="/kontakt/">Boka en visning</a></li></ul></div>
-      <div><h2>TACADA</h2><ul><li><a href="/om/">Om oss</a></li><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
+      <div><h2>TACADA</h2><ul><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
     </div>
     <div class="kallor">
       <span>Underlag: Ortofoto och Markhöjdmodell ©Lantmäteriet, bearbetat, CC BY 4.0.</span>

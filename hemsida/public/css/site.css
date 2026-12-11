@@ -542,12 +542,12 @@ main{position:relative;z-index:1;background:var(--elfenben);box-shadow:0 30px 60
 @media (max-width:700px){.delnav{grid-template-columns:minmax(0,1fr)}.delnav a{padding:16px 18px;font-size:16px}}
 
 /* gemensamt för före/efter-kulisserna */
-.ute{position:absolute;inset:0;background:linear-gradient(#cdd9c6 0 38%,#8fa97c 38%,#6d8b5a)}
-.ute.snygg{background:url(/img/referens-host.webp) center/cover}
-.ute.snygg::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,31,43,.15),rgba(16,31,43,.45))}
-.ute .stolpe{position:absolute;bottom:0;width:calc(var(--u)*2.2);height:40%;background:linear-gradient(90deg,#6f6f6f,#a5a5a5 50%,#6f6f6f)}
-.ute .s1{left:30%}.ute .s2{right:30%}
-.ute.snygg .stolpe{background:linear-gradient(90deg,#1d2a24,#33433b 50%,#1d2a24)}
+.utomhus{position:absolute;inset:0;background:linear-gradient(#cdd9c6 0 38%,#8fa97c 38%,#6d8b5a)}
+.utomhus.snygg{background:url(/img/referens-host.webp) center/cover}
+.utomhus.snygg::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,31,43,.15),rgba(16,31,43,.45))}
+.utomhus .stolpe{position:absolute;bottom:0;width:calc(var(--u)*2.2);height:40%;background:linear-gradient(90deg,#6f6f6f,#a5a5a5 50%,#6f6f6f)}
+.utomhus .s1{left:30%}.utomhus .s2{right:30%}
+.utomhus.snygg .stolpe{background:linear-gradient(90deg,#1d2a24,#33433b 50%,#1d2a24)}
 .clipboll{display:inline-block;width:1.1em;height:1.1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 30%,#d8d8d8 31% 60%,#9a9a9a);box-shadow:inset -2px -2px 0 rgba(0,0,0,.15);vertical-align:-.15em;margin-right:.3em}
 
 /* skyltar */
@@ -684,3 +684,13 @@ main{position:relative;z-index:1;background:var(--elfenben);box-shadow:0 30px 60
 @media (max-width:860px){.jamforsek .jamfor.hal{--h:min(calc((100vw - 2*var(--sida))*10/9),64svh)}}
 .punkter b a{color:inherit;text-decoration:none;border-bottom:1px solid var(--brons);padding-bottom:2px}
 .punkter b a:hover{color:var(--morkbrons)}
+/* Sociala medier, efter: inlägget visar tee-vyn på hål 7 med sponsorns namn */
+.igbild.ny{background:var(--tallgron);display:block}
+.igbild.ny img{width:100%;height:100%;object-fit:cover;filter:none}
+.igbild.ny::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(16,31,43,.35),rgba(16,31,43,0) 30%,rgba(16,31,43,0) 55%,rgba(16,31,43,.7))}
+.ignr{position:absolute;z-index:1;left:7%;top:5%;font-family:var(--rubrik);font-size:calc(var(--u)*9);line-height:1;color:var(--elfenben)}
+.igbild.ny .igplatta{z-index:1;left:7%;right:7%;bottom:7%;text-align:center;justify-items:center;padding:.8em 1em .9em;border-bottom:2px solid var(--brons)}
+.igrad{display:flex;align-items:center;gap:4%;padding:2.5% 6% 0;font-size:calc(var(--u)*2.4);color:#222}
+.igrad i{width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:#ccc}
+.igrad i:first-of-type{margin-left:auto}.igrad i:last-of-type{margin-right:auto;margin-left:0}
+.igrad i.pa{background:#3897f0}
