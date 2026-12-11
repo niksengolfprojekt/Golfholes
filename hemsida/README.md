@@ -22,9 +22,16 @@ python hemsida/bygg.py --forhandsvisning <mapp>   # kopia med relativa länkar, 
 
 ## Regler för innehållet
 - Inga TACADA-priser på sajten (Eric 2026-10-22). Kalkylatorn visar bara klubbens egna sponsorintäkter, märkt "inte ett löfte".
-- Inga personer på bilder. Bilder märks aldrig med AI-stämpel (Erics beslut 2026-10-23); raden "Vissa bilder är visualiseringar." står bara på Om oss, inte vid bilder eller på startsidan. Lantmäteriets källtext (CC BY 4.0) står alltid i sidfoten och vid hålbilden, den är ett licenskrav.
+- Inga personer på bilder. Bilder märks aldrig med AI-stämpel (Erics beslut 2026-10-23); Eric 2026-10-27: Om oss har en enda rad om att vi tar hjälp av AI för visualiseringar och bilder (testet tillåter just den raden, bara där), aldrig vid bilder eller på startsidan. Lantmäteriets källtext (CC BY 4.0) står alltid i sidfoten och vid hålbilden, den är ett licenskrav.
 - Lova aldrig fler medlemmar, rundor eller högre sponsorpriser.
 - Riktiga sponsorer och klubbar nämns bara med tillstånd. Exempelföretaget är Nordvik (påhittat).
 
 ## Publicering
 Kontaktformuläret är förberett för Netlify Forms. Med en annan värd byts formulärets mottagare.
+
+## Startsidans bana är påhittad (Eric 2026-11-05)
+Banrundan, hålrullen, "Slag för slag" och skylten visar en påhittad bana, inte Glasriket eller någon annan riktig klubb. Banbilden och tee-utsikten är målade av AI, och terrängen räknas fram ur bilden:
+- `python hemsida/verktyg/fiktiv_bana.py <banbild.png>` skriver `img/banrunda/karta.webp`, `karta-reserv.webp` och `terrang.json`.
+- `python hemsida/verktyg/fiktiva_hal.py <banbild.png>` klipper ut hål 4, 7, 10 och 12 till `img/hal/`.
+Källbilden ligger i projektfilerna under `tacada/hemsida/fiktiv-bana/` (checkas inte in). Regeln om verklig geometri gäller riktiga klubbars hålfiler, inte den här demobanan.
+Exempelsponsorn är "Nordvik" (påhittad).
