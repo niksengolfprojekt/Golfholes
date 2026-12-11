@@ -20,9 +20,13 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 import yaml
 from PIL import Image, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import klubbsidor  # noqa: E402
 
 ROT = Path(__file__).resolve().parent
 REPO = ROT.parents[1]
@@ -52,17 +56,11 @@ ORGNR = "829502-1565"  # allabolag.se, hämtat 2026-10-24
 # ------------------------------------------------------------------------------------------
 
 ATTRIBUTION = "Underlag: Ortofoto och Markhöjdmodell ©Lantmäteriet, bearbetat, CC BY 4.0"
-MENY = [
-    ("banan/", "Banan"),
-    ("greenfee/", "Greenfee och bokning"),
-    ("bli-medlem/", "Bli medlem"),
-    ("halsponsorer/", "Hålsponsorer"),
-    ("kontakt/", "Kontakt"),
-]
 BILDHOJDER = (900, 1800)   # hålbildens två storlekar på sajten (px höjd)
 KORTHOJD = 520             # småbilden på banöversikten
 
 varningar: list[str] = []
+KS: klubbsidor.Klubbsidor | None = None   # klubbens alla textsidor, nyheter, meny och sponsorer
 
 
 def e(s) -> str:
@@ -250,13 +248,14 @@ def statistik_skript() -> str:
 
 def sida(meta: dict, kropp: str, f: dict) -> str:
     sokvag = meta["sokvag"]
-    aktiv = sokvag.split("/")[0] + "/" if sokvag else ""
-    meny = "".join(
-        f'<li><a href="/{u}"{" aria-current=\"page\"" if aktiv == u else ""}>{n}</a></li>' for u, n in MENY)
+    stor_meny, mobil_meny = KS.meny(KS.aktiv_for(sokvag))
     robots = "" if LANSERAD else '<meta name="robots" content="noindex, nofollow">\n'
     url = DOMAN + "/" + (sokvag if sokvag != "404" else "")
     bild = meta.get("bild", "img/hal-03-inspel-1600.webp")
     adress = ", ".join(f["adress"][1:])
+    tel = f["telefon"].replace(" ", "").replace("-", "")
+    status = f.get("banstatus") or {}
+    sponsorfot = "" if (meta.get("sponsorfot") == "nej" or sokvag in ("", "404")) else KS.sponsor_fot()
     return f"""<!doctype html>
 <html lang="sv">
 <head>
@@ -277,23 +276,34 @@ def sida(meta: dict, kropp: str, f: dict) -> str:
 <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<script>try{{if(localStorage.getItem("textstorlek")==="stor")document.documentElement.classList.add("stor-text")}}catch(x){{}}</script>
 {statistik_skript()}</head>
 <body>
 <a class="hoppa" href="#innehall">Till innehållet</a>
+<div class="topprad">
+  <div class="inne">
+    <a class="tp-status" href="/aktuell-baninformation/"><strong>Banstatus</strong> <span>{e(status.get("kort", "Se hur banan ligger till"))}</span></a>
+    <a class="tp-tel" href="tel:{tel}"><span class="tp-dolj">Ring kansliet </span>{f["telefon"]}</a>
+    <button class="tp-text" type="button" data-textstorlek aria-pressed="false">Större text</button>
+  </div>
+</div>
 <header class="huvud">
   <div class="inne">
     <a class="marke" href="/" aria-label="{e(f["namn"])}, till startsidan">
       <img src="/img/sigill-96.png" width="48" height="48" alt="">
       <span>Glasrikets <em>Golfklubb</em></span>
     </a>
-    <nav class="meny" aria-label="Huvudmeny"><ul>{meny}</ul></nav>
+    <nav class="meny" aria-label="Huvudmeny"><ul>{stor_meny}</ul></nav>
     <a class="knapp knapp-glod boka" href="{e(BOKNING_URL)}" rel="noopener">Boka starttid</a>
-    <details class="mobilmeny"><summary aria-label="Meny"><span></span></summary><ul>{meny}<li><a href="{e(BOKNING_URL)}" rel="noopener">Boka starttid</a></li></ul></details>
+    <details class="mobilmeny"><summary><span class="mm-ikon" aria-hidden="true"></span><span class="mm-ord">Meny</span></summary>
+      <div class="mm-panel"><a class="knapp knapp-glod mm-boka" href="{e(BOKNING_URL)}" rel="noopener">Boka starttid</a><ul>{mobil_meny}</ul></div>
+    </details>
   </div>
 </header>
 <main id="innehall">
 {kropp}
 </main>
+{sponsorfot}
 <footer class="fot">
   <div class="inne">
     <div class="fot-topp">
@@ -491,7 +501,8 @@ def medlemskort(f: dict) -> str:
 
 def tider(t: dict) -> str:
     r = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in t["tider"])
-    return f'<h3>{e(t["rubrik"])}</h3><dl class="tider">{r}</dl><p class="liten">{e(t["not"])}</p>'
+    extra = f'<p class="liten">{e(t["extra"])}</p>' if t.get("extra") else ""
+    return f'<h3>{e(t["rubrik"])}</h3><dl class="tider">{r}</dl><p class="liten">{e(t["not"])}</p>{extra}'
 
 
 def ersatt(text: str, f: dict, hal: list[dict], oversikt: str) -> str:
@@ -545,6 +556,7 @@ def ersatt(text: str, f: dict, hal: list[dict], oversikt: str) -> str:
         "mk_aktivitet": e(f["medlemskap"]["aktivitet"]),
         "mk_spelratt": e(f["medlemskap"]["spelratt"]),
         "hal_val": "".join(f"<option>Hål {h['nr']} (par {h['par']})</option>" for h in hal),
+        "gf_vinter": (f'<p class="just-nu"><strong>Just nu</strong> {e(f["greenfee"]["vinter"])}</p>' if f["greenfee"].get("vinter") else ""),
         "tider_reception": tider(f["oppettider"]["reception"]),
         "tider_kansli": tider(f["oppettider"]["kansli"]),
         "restaurang_tel": f["restaurang"]["telefon"], "restaurang_not": e(f["restaurang"]["not"]),
@@ -557,6 +569,11 @@ def ersatt(text: str, f: dict, hal: list[dict], oversikt: str) -> str:
                      "Webbplatsen samlar i dag ingen besöksstatistik.",
         "attribution": ATTRIBUTION,
         "hamtad": str(f["hamtad"]),
+        "banstatus_kort": e((f.get("banstatus") or {}).get("kort", "")),
+        "banstatus_datum": klubbsidor.datum_text((f.get("banstatus") or {}).get("datum")),
+        "senaste_nytt": KS.senaste(3),
+        "sponsorer_start": KS.sponsor_rutor("start"),
+        "antal_sponsorer": str(len(KS.sponsorer)),
     }
 
     def byt(m):
@@ -569,7 +586,33 @@ def ersatt(text: str, f: dict, hal: list[dict], oversikt: str) -> str:
 
 
 # ------------------------------------------------------------------ bygget
+def sponsorloggor() -> None:
+    """Sponsorernas loggor som lika stora småbilder (webp, 360 x 180, loggan centrerad på vitt)."""
+    mapp = UT / "img" / "sponsorer"
+    mapp.mkdir(parents=True, exist_ok=True)
+    for sp in KS.sponsorer:
+        kalla = ROT / sp["logga"] if sp.get("logga") else None
+        mal = UT / KS.sponsorbild(sp).lstrip("/")
+        if not kalla or not kalla.exists():
+            varningar.append(f"Sponsor {sp['namn']}: logga saknas ({sp.get('logga')}) – namnet visas i stället")
+            sp["utan_bild"] = True
+            continue
+        if mal.exists() and mal.stat().st_mtime >= kalla.stat().st_mtime:
+            continue
+        with Image.open(kalla) as im:
+            im = im.convert("RGBA")
+            bbox = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
+            if bbox:
+                im = im.crop(bbox)
+            im.thumbnail((300, 130), Image.LANCZOS)
+            ram = Image.new("RGBA", (360, 180), (255, 255, 255, 255))
+            ram.alpha_composite(im, ((360 - im.width) // 2, (180 - im.height) // 2))
+            ram.convert("RGB").save(mal, "WEBP", quality=86)
+
+
 def bygg() -> list[str]:
+    global KS
+    KS = klubbsidor.Klubbsidor(BOKNING_URL)
     f = las_yaml(DATA / "klubbfakta.yaml")
     hal = las_hal()
     for p in ("css", "js", "fonts"):
@@ -592,15 +635,25 @@ def bygg() -> list[str]:
     for gammal in UT.rglob("*.html"):
         gammal.unlink()
     adresser = []
+    sponsorloggor()
     sidor = [las_sida(fil) for fil in sorted(SIDOR.glob("*.html"))]
     sidor += [hal_sida(h, hal, f, oversikt) for h in hal]
+    egna = {m["sokvag"] for m, _ in sidor}
+    # Klubbens textsidor, avdelningar, nyheter och sponsorsidan. De går inte genom ersatt():
+    # texten kommer från klubben och ska visas som den är.
+    klubb = KS.avdelningssidor() + KS.textsidor() + KS.nyhetssidor() + [KS.sponsorsida()]
+    for meta, _ in klubb:
+        if meta["sokvag"] in egna:
+            raise SystemExit(f"Två sidor vill ligga på /{meta['sokvag']}/ – byt namn i innehall/struktur.yaml")
+    sidor = [(m, ersatt(k, f, hal, oversikt)) for m, k in sidor] + klubb
     for meta, kropp in sidor:
         sokvag = meta["sokvag"]
         mal = UT / "404.html" if sokvag == "404" else UT / sokvag / "index.html"
         mal.parent.mkdir(parents=True, exist_ok=True)
-        mal.write_text(sida(meta, ersatt(kropp, f, hal, oversikt), f), encoding="utf-8")
+        mal.write_text(sida(meta, kropp, f), encoding="utf-8")
         if sokvag != "404" and meta.get("karta", "ja") == "ja":
             adresser.append(DOMAN + "/" + sokvag)
+    (UT / "_redirects").write_text(KS.redirects(), encoding="utf-8")
     (UT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{a}</loc></url>\n" for a in adresser) + "</urlset>\n", encoding="utf-8")
@@ -631,7 +684,7 @@ def kontrollera(lansering: bool = False) -> list[str]:
             if 'alt="' not in img:
                 fel.append(f"{namn}: bild utan alt-text: {img[:80]}")
         for lank in re.findall(r'(?:href|src|data-src|data-bild(?:-\w+)?|data-sponsor-logga)="(/[^"#?]*)', text):
-            mal = UT / lank.lstrip("/")
+            mal = UT / unquote(lank.lstrip("/"))
             if lank.endswith("/"):
                 mal = mal / "index.html"
             if not mal.exists():
@@ -639,7 +692,7 @@ def kontrollera(lansering: bool = False) -> list[str]:
         for srcset in re.findall(r'(?:srcset|data-arstid-\w+)="([^"]+)"', text):
             for bit in srcset.split(","):
                 vag = bit.strip().split(" ")[0]
-                if vag.startswith("/") and not (UT / vag.lstrip("/")).exists():
+                if vag.startswith("/") and not (UT / unquote(vag.lstrip("/"))).exists():
                     fel.append(f"{namn}: bild saknas {vag}")
         for ord_ in ("GameBook", "Emtec", "[FYLL I", "Lorem", "TODO", "{{"):
             if ord_.lower() in text.lower():

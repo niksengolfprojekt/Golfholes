@@ -17,6 +17,39 @@ bild: img/stamning-1600.webp
   </div>
 </section>
 
+<nav class="genvagar" aria-label="Genvägar">
+  <div class="inne">
+    <ul class="gv-lista">
+      <li class="gv-boka"><a href="{{bokning_url}}" rel="noopener"><strong>Boka starttid</strong><span>I Min Golf</span></a></li>
+      <li><a href="/aktuell-baninformation/"><strong>Banstatus</strong><span>{{banstatus_kort}}</span></a></li>
+      <li><a href="/tavlingar/"><strong>Tävlingar</strong><span>Kalender och resultat</span></a></li>
+      <li><a href="/restaurang/"><strong>Restaurangen</strong><span>Meny och öppettider</span></a></li>
+    </ul>
+    <ul class="gv-fler">
+      <li><a href="/greenfee/">Greenfee</a></li>
+      <li><a href="/pay-play-banan/">12-hålsbanan</a></li>
+      <li><a href="/utbildningar/">Grönt kort</a></li>
+      <li><a href="/grupptraning/">Gruppträning</a></li>
+      <li><a href="/ungdom/">Ungdomsträning</a></li>
+      <li><a href="/senior/">Seniorer</a></li>
+      <li><a href="/fotbollsgolf-18-hal/">Fotbollsgolf</a></li>
+      <li><a href="/bli-medlem/">Bli medlem</a></li>
+      <li><a href="/hjartstartare/">Hjärtstartare</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="nytt" aria-labelledby="nytt-rubrik">
+  <div class="inne nytt-grid">
+    <div>
+      <h2 id="nytt-rubrik">Senaste nytt</h2>
+      <p class="ingress">Från tävlingar, seniorer, ungdom och banan.</p>
+      <p><a class="pil" href="/nyheter/">Alla nyheter</a></p>
+    </div>
+    {{senaste_nytt}}
+  </div>
+</section>
+
 <section class="bana" id="kartan" aria-labelledby="bana-rubrik">
   <div class="inne bana-grid">
     <div class="bana-topp" data-visa>
@@ -78,7 +111,7 @@ bild: img/stamning-1600.webp
         <a class="pil" href="/greenfee/">Se greenfee och boka</a>
       </li>
       <li data-visa>
-        <h2>Gör Fylleryd till din hemmabana</h2>
+        <h2>Gör Glasriket till din hemmabana</h2>
         <p>Från första knattesvingen till fredagsrundan med vännerna. Betala direkt eller i åtta delar via autogiro.</p>
         <a class="pil" href="/bli-medlem/">Bli medlem</a>
       </li>
@@ -88,6 +121,17 @@ bild: img/stamning-1600.webp
         <a class="pil" href="/halsponsorer/">Om hålsponsorer</a>
       </li>
     </ul>
+  </div>
+</section>
+
+<section class="sponsorer-start" aria-labelledby="sponsorer-rubrik">
+  <div class="inne">
+    <div class="sek-huvud">
+      <h2 id="sponsorer-rubrik">Företagen som håller banan&nbsp;grön</h2>
+      <p class="ingress">{{antal_sponsorer}} företag stöder Glasriket. Tack! Välj gärna dem när du handlar, de har valt oss.</p>
+    </div>
+    {{sponsorer_start}}
+    <p class="knappar"><a class="knapp knapp-glod" href="/halsponsorer/">Ert namn på ett hål</a> <a class="pil pil-ljus" href="/sponsorer/">Om våra sponsorer</a></p>
   </div>
 </section>
 

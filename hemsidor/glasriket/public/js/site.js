@@ -160,3 +160,21 @@
     delar.forEach(function (d) { d.classList.add('syns'); });
   }
 })();
+
+// Större text: knappen i topp-raden. Valet sparas i webbläsaren (inga kakor).
+(function () {
+  var rot = document.documentElement;
+  document.querySelectorAll('[data-textstorlek]').forEach(function (k) {
+    var satt = function () {
+      var stor = rot.classList.contains('stor-text');
+      k.setAttribute('aria-pressed', stor ? 'true' : 'false');
+      k.textContent = stor ? 'Vanlig text' : 'Större text';
+    };
+    satt();
+    k.addEventListener('click', function () {
+      rot.classList.toggle('stor-text');
+      try { localStorage.setItem('textstorlek', rot.classList.contains('stor-text') ? 'stor' : 'vanlig'); } catch (x) {}
+      satt();
+    });
+  });
+})();

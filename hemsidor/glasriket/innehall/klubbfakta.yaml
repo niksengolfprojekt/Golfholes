@@ -1,7 +1,7 @@
 # Klubbens fakta till hemsidan. Källa: glasriketsgk.se (sidorna Klubbinformation, 18-hålsbanan,
 # Bli medlem, Greenfee, Boka starttid och Kontakta oss), hämtad 2026-10-23.
-# Priserna gäller 2026. Nya avgifter för 2027 beslutas på höstmötet – byt siffrorna här och kör bygget.
-hamtad: 2026-10-23
+# Medlemsavgifterna gäller 2027 (höstmötet 5/11-2026), greenfee 2026. Byt siffrorna här och kör bygget.
+hamtad: 2026-12-11
 namn: Glasrikets Golfklubb
 kortnamn: Glasrikets GK
 adress: [Glasrikets GK, Fylleryd, 355 92 Växjö]
@@ -23,15 +23,20 @@ bana:
   golfvecka: vecka 30
   pay_play: 12-hålsbana (Pay & Play), sex hål med tolv tees
 
+# Kort banstatus överst på varje sida. Klubben ändrar den här raden (och sidan Banstatus) när läget ändras.
+banstatus:
+  datum: 2026-11-09
+  kort: "18 hål: vinterbana med slagmatta. 12 hål: öppen."
 oppettider:
   reception:
     rubrik: Reception och shop
     not: Ingång via gaveln mot drivingrangen.
-    tider: [["Måndag", "Stängt"], ["Tisdag–torsdag", "12–18"], ["Fredag", "10–16"], ["Lördag–söndag", "10–14"]]
+    tider: [["Tisdag", "10–12 och 16–18"], ["Övriga dagar", "Stängt"]]
+    extra: Vill du besöka shopen på andra tider, ring Kenneth på 0763-43 45 48 så bokar ni en tid.
   kansli:
     rubrik: Kansli
     not: Under lågsäsong når du oss bäst via e-post, så bokar vi en tid.
-    tider: [["Telefontid måndag–torsdag", "10–12"]]
+    tider: [["Telefontid tisdagar", "10–12"]]
 
 restaurang: {telefon: 0470-653 48, not: "Stängd för säsongen, öppnar igen 1 maj 2027."}
 proshop: {namn: Golfhuset, url: http://www.golfhuset.com/}
@@ -39,6 +44,7 @@ proshop: {namn: Golfhuset, url: http://www.golfhuset.com/}
 greenfee:
   giltig: 2026
   krav: För att spela 18-hålsbanan krävs aktivt medlemskap i en golfklubb.
+  vinter: Vintergreener och slagmatta på 18-hålsbanan. Greenfee under vintern är 250 kr alla dagar, junior 125 kr. Inga rabatter.
   stora:
     - [Senior, vardag, 600]
     - [Senior, helg, 800]
@@ -69,20 +75,20 @@ greenfee:
       - Större sällskap bokar via e-post.
 
 medlemskap:
-  giltig: 2026
+  giltig: 2027
   not: >-
-    Avgifterna gäller kalenderår och räknas på födelseår. Beslutade av medlemmarna på höstmötet 12 november 2025.
+    Avgifterna gäller kalenderår och räknas på födelseår. Beslutade av medlemmarna på höstmötet 5 november 2026.
   former:
-    - {namn: Senior med spelrätt, villkor: från 22 år, pris: 7000, ingar: "Medlemsavgift 995 kr, spelavgift 5 805 kr, aktivitetsavgift 200 kr. Tre samtida bokningar."}
-    - {namn: Senior utan spelrätt, villkor: från 22 år, pris: 8200, ingar: "Medlemsavgift 995 kr, spelavgift 7 005 kr, aktivitetsavgift 200 kr. Tre samtida bokningar."}
-    - {namn: Långboende, villkor: minst 10 mil bort, pris: 4300, ingar: "Medlemsavgift 995 kr, spelavgift 3 305 kr. En samtida bokning."}
-    - {namn: Studerande, villkor: "heltidsstuderande vid högskola eller universitet, intyg krävs", pris: 4100, ingar: "Medlemsavgift 995 kr, spelavgift 2 905 kr, aktivitetsavgift 200 kr. En samtida bokning."}
-    - {namn: Junior, villkor: 17–21 år, pris: 3450, ingar: "Medlemsavgift 995 kr, spelavgift 2 355 kr, aktivitetsavgift 100 kr. En samtida bokning."}
-    - {namn: Yngre junior, villkor: 12–16 år, pris: 2600, ingar: "Medlemsavgift 995 kr, spelavgift 1 505 kr, aktivitetsavgift 100 kr. En samtida bokning."}
+    - {namn: Senior med spelrätt, villkor: från 22 år, pris: 7300, ingar: "Medlemsavgift 995 kr, spelavgift 6 105 kr, aktivitetsavgift 200 kr. Tre samtida bokningar."}
+    - {namn: Senior utan spelrätt, villkor: från 22 år, pris: 8500, ingar: "Medlemsavgift 995 kr, spelavgift 7 305 kr, aktivitetsavgift 200 kr. Tre samtida bokningar."}
+    - {namn: Långboende, villkor: minst 10 mil bort, pris: 5000, ingar: "Medlemsavgift 995 kr, spelavgift 4 005 kr. En samtida bokning."}
+    - {namn: Studerande, villkor: "heltidsstuderande vid högskola eller universitet, intyg krävs", pris: 4500, ingar: "Medlemsavgift 995 kr, spelavgift 3 305 kr, aktivitetsavgift 200 kr. En samtida bokning."}
+    - {namn: Junior, villkor: 17–21 år, pris: 3750, ingar: "Medlemsavgift 995 kr, spelavgift 2 655 kr, aktivitetsavgift 100 kr. En samtida bokning."}
+    - {namn: Yngre junior, villkor: 12–16 år, pris: 2800, ingar: "Medlemsavgift 995 kr, spelavgift 1 705 kr, aktivitetsavgift 100 kr. En samtida bokning."}
     - {namn: Knattegolf, villkor: 0–11 år, pris: 1100, ingar: "Medlemsavgift 600 kr, spelavgift 500 kr. En samtida bokning."}
-    - {namn: 12-hålsbanan utan spelrätt, villkor: Pay & Play, pris: 3500, ingar: "Medlemsavgift 995 kr, spelavgift 2 305 kr, aktivitetsavgift 200 kr. En personlig greenfeebiljett till 18-hålsbanan via Min Golf. En samtida bokning."}
-    - {namn: 12-hålsbanan med spelrätt, villkor: Pay & Play, pris: 2900, ingar: "Medlemsavgift 995 kr, spelavgift 1 705 kr, aktivitetsavgift 200 kr. Två personliga greenfeebiljetter till 18-hålsbanan via Min Golf. En samtida bokning."}
-    - {namn: Greenfeemedlemskap, villkor: 20 % rabatt på ordinarie greenfee, pris: 995, ingar: "Aktivt medlemskap: spela greenfee på alla banor, träna på klubbens övningsområden och var med i klubbens verksamhet. En samtida bokning."}
+    - {namn: 12-hålsbanan utan spelrätt, villkor: Pay & Play, pris: 3800, ingar: "Medlemsavgift 995 kr, spelavgift 2 605 kr, aktivitetsavgift 200 kr. En personlig greenfeebiljett till 18-hålsbanan via Min Golf. En samtida bokning."}
+    - {namn: 12-hålsbanan med spelrätt, villkor: Pay & Play, pris: 3200, ingar: "Medlemsavgift 995 kr, spelavgift 2 005 kr, aktivitetsavgift 200 kr. Två personliga greenfeebiljetter till 18-hålsbanan via Min Golf. En samtida bokning."}
+    - {namn: Greenfeemedlemskap, villkor: 20 % rabatt på ordinarie greenfee, pris: 1495, ingar: "Aktivt medlemskap: spela greenfee på alla banor, träna på klubbens övningsområden och var med i klubbens verksamhet. En samtida bokning."}
   delbetalning: Vill du dela upp betalningen går det att betala med autogiro i åtta delbetalningar.
   friskvard: Friskvårdsbidrag kan sökas för spelavgiften.
   aktivitet: Aktivitetsavgiften betalas tillbaka efter fyra timmars arbete vid någon av klubbens aktiviteter, eller om du är golfvärd vid ett tillfälle.

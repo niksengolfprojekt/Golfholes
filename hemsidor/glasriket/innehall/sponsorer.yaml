@@ -1,0 +1,214 @@
+# Klubbens sponsorer. Källa: sidan Våra sponsorer på glasriketsgk.se (hämtad 2026-12-11), i samma ordning.
+# niva: huvud (störst, först), hal (hålsponsor, skriv nummer under hal:), partner (övriga).
+# logga: bildfil i tillgangar/arkiv/ (eller annan fil i repot). url: företagets webbplats.
+# Lägg till, ta bort eller byt nivå här och kör bygget; sponsorerna syns då på startsidan,
+# sponsorsidan och längst ned på varje sida.
+sponsorer:
+- namn: PR active
+  url: https://www.practive.se/
+  logga: tillgangar/arkiv/2024/05/PR-active.jpg
+  niva: partner
+- namn: Stena Recycling
+  url: https://www.stenarecycling.com/sv
+  logga: tillgangar/arkiv/2024/06/STENARECYCLING_black.jpg
+  niva: partner
+- namn: Kyltech
+  url: https://kyltech.se/
+  logga: tillgangar/arkiv/2024/05/Kyltechlogo-farg.jpg
+  niva: partner
+- namn: Lokaltidningen
+  url: https://lokaltidningenvaxjo.se/
+  logga: tillgangar/arkiv/2024/04/Lokaltidningen.png
+  niva: partner
+- namn: Ivelid Elinstallation
+  url: https://ivelid-el.se/
+  logga: tillgangar/arkiv/2024/04/ivelid_ELinstallation-logga-jpg.jpg
+  niva: partner
+- namn: Kulturfönster
+  url: https://www.kulturfonster.eu
+  logga: tillgangar/arkiv/2024/04/Nya-loggan.jpeg.jpg
+  niva: partner
+- namn: Select Telecom
+  url: https://selecttelecom.se/
+  logga: tillgangar/arkiv/2024/04/Select-Telecom-Logotyp.png
+  niva: partner
+- namn: Witab
+  url: https://witab.nu/
+  logga: tillgangar/arkiv/2024/04/Witab.jpg
+  niva: partner
+- namn: AKJ Tandvård
+  url: https://www.ptj.se/akj-tandvard/
+  logga: tillgangar/arkiv/2024/04/AKJ-Tandvard.jpg
+  niva: partner
+- namn: Nordlo
+  url: https://nordlo.com/kontor/vaxjo
+  logga: tillgangar/arkiv/2024/04/Nordlo_Logotype_Barrskog.jpg
+  niva: partner
+- namn: Småland Indoor Golf
+  url: https://smalandindoorgolf.se/
+  logga: tillgangar/arkiv/2024/04/logga-orange-botten-och-vit.jpg
+  niva: partner
+- namn: AO SOLAR
+  url: https://www.aosolarsystems.se/
+  logga: tillgangar/arkiv/2024/04/AO-Solar-Systems_1.png
+  niva: partner
+- namn: ERT Godis
+  url: https://www.ertgodis.se/
+  logga: tillgangar/arkiv/2024/04/ERT.jpg
+  niva: partner
+- namn: Fellessons
+  url: https://fellessonsbygghandel.woody.se/
+  logga: tillgangar/arkiv/2024/04/Fellessons_Svart.jpg
+  niva: partner
+- namn: Bjurfors
+  url: https://www.bjurfors.se/sv/om-oss/vara-kontor/bjurfors-vaxjo/
+  logga: tillgangar/arkiv/2024/04/bjurfors_logo_CMYK.jpg
+  niva: partner
+- namn: Växjö Färg & Tapet
+  url: https://vft.se/
+  logga: tillgangar/arkiv/2024/04/VFT.jpg
+  niva: partner
+- namn: Advice revision
+  url: https://advicerevision.se/
+  logga: tillgangar/arkiv/2024/04/Advice-revision_.png
+  niva: partner
+- namn: Eterni
+  url: https://eterni.se/
+  logga: tillgangar/arkiv/2024/04/eterni.png
+  niva: partner
+- namn: Gallerix
+  url: https://gallerix.se/
+  logga: tillgangar/arkiv/2024/04/gallerix.jpg
+  niva: partner
+- namn: Gotlandsbyggen
+  url: https://www.gotlandsbyggen.se
+  logga: tillgangar/arkiv/2024/04/gotlandsbyggen.jpg.png
+  niva: partner
+- namn: Växjö Däck
+  url: https://vaxjodack.se/
+  logga: tillgangar/arkiv/2024/04/Vaxjo-Dack.jpg
+  niva: partner
+- namn: Växjö Frukt
+  url: https://www.vaxjofruktkorgar.se/
+  logga: tillgangar/arkiv/2024/04/Vaxjo-Frukt.jpg
+  niva: partner
+- namn: Cafébar
+  url: https://cafebar.se/
+  logga: tillgangar/arkiv/2024/04/cafebar.jpg
+  niva: partner
+- namn: Burde Förlag
+  url: https://burde.com/se
+  logga: tillgangar/arkiv/2024/04/Burde-utan-stjarna.jpg
+  niva: partner
+- namn: Service & Klimat
+  url: https://serviceklimat.se/
+  logga: tillgangar/arkiv/2024/04/Service-Klimat_cmyk-gro╠en.jpg
+  niva: partner
+- namn: Hovmantorps Byggservice
+  url: https://www.hovmantorpsbyggservice.se/
+  logga: tillgangar/arkiv/2024/04/Hovmantorps-Bygg.jpg
+  niva: partner
+- namn: Daniel Svenssons Bygg
+  url: https://danielsvenssonsbygg.se/
+  logga: tillgangar/arkiv/2025/04/daniel_svensson_bygg.jpg
+  niva: partner
+- namn: HeatUp
+  url: https://www.heatup.se/
+  logga: tillgangar/arkiv/2025/04/heatup.png
+  niva: partner
+- namn: Maxi
+  url: https://www.ica.se/butiker/maxi/vaxjo/maxi-ica-stormarknad-vaxjo-1003571/
+  logga: tillgangar/arkiv/2025/04/maxi.png
+  niva: partner
+- namn: Växjö Vipers
+  url: https://www.vipers.se/
+  logga: tillgangar/arkiv/2025/04/VaxjoVipers_Logo.png
+  niva: partner
+- namn: Yakiwood
+  url: https://yakiwood.se/
+  logga: tillgangar/arkiv/2025/04/yakiwood.png
+  niva: partner
+- namn: Snabbt & Gott
+  url: https://www.snabbtogott.se/
+  logga: tillgangar/arkiv/2025/04/instagram.logga_SOG.jpg
+  niva: partner
+- namn: XL Bygg
+  url: null
+  logga: tillgangar/arkiv/2025/04/JBM.jpg
+  niva: partner
+- namn: Brandab
+  url: https://www.brandab.com/vaxjo
+  logga: tillgangar/arkiv/2025/04/Brandab_RGB.jpg
+  niva: partner
+- namn: LGC isolering AB
+  url: https://lgcisolering.se/
+  logga: tillgangar/arkiv/2025/04/LGC-logo.jpg
+  niva: partner
+- namn: Daturum
+  url: null
+  logga: tillgangar/arkiv/2025/04/daturum-logo-black-with-background.png
+  niva: partner
+- namn: Kronasfalt
+  url: https://kronasfalt.se/
+  logga: tillgangar/arkiv/2026/04/Staende_kronasfalt.jpg
+  niva: partner
+- namn: Softwerk AB
+  url: http://www.softwerk.se/
+  logga: tillgangar/arkiv/2026/04/Softwerk-logo-black.png
+  niva: partner
+- namn: WILLO
+  url: https://www.willo.se
+  logga: tillgangar/arkiv/2026/04/Willo_Original.jpg
+  niva: partner
+- namn: Aderian Advitum
+  url: https://advitum.se/
+  logga: tillgangar/arkiv/2026/05/Advitum-AB.png
+  niva: partner
+- namn: Sameffekt
+  url: https://sameffekt.se/
+  logga: tillgangar/arkiv/2026/05/Sameffekt.png
+  niva: partner
+- namn: eezi
+  url: https://eezi.se/
+  logga: tillgangar/arkiv/2026/05/EEZI.jpg
+  niva: partner
+- namn: BizKit
+  url: https://bizkit.nu/
+  logga: tillgangar/arkiv/2026/05/Bizkit-Logotyp-Dark-Blue-Web.webp
+  niva: partner
+- namn: Galai
+  url: https://www.restauranggalai.se/
+  logga: tillgangar/arkiv/2026/05/Logga-GALAI.jpeg
+  niva: partner
+- namn: Eco Sign
+  url: https://ecosign.se/
+  logga: tillgangar/arkiv/2015/11/ecosign-logo.jpg
+  niva: partner
+- namn: Jetpak
+  url: https://jetpak.com/se/
+  logga: tillgangar/arkiv/2021/02/jetpak-logo.png
+  niva: partner
+- namn: Länsförsäkringar Kronoberg
+  url: https://www.lansforsakringar.se/kronoberg/privat/
+  logga: tillgangar/arkiv/2021/02/LF_Logo_Kronoberg_Vanster_CMYK.jpg
+  niva: partner
+- namn: Svets & RobotTeknik
+  url: https://www.svetsrobotteknik.se/
+  logga: tillgangar/arkiv/2021/05/SvetsRobotTeknik_logo.jpg
+  niva: partner
+- namn: Bladhs
+  url: https://www.bladhsbegravningsbyra.se/
+  logga: tillgangar/arkiv/2021/05/Bladhs_begrbouppt.jpg
+  niva: partner
+- namn: Villa Vik Toftastrand
+  url: https://www.villavik.se/
+  logga: tillgangar/arkiv/2018/05/VillaVik.jpg
+  niva: partner
+- namn: Stora Coop
+  url: https://www.coop.se/butiker-erbjudanden/stora-coop/coop-norremark/
+  logga: tillgangar/arkiv/2024/09/coop-logotyp-600x174-1.png
+  niva: partner
+- namn: Växjö taxi
+  url: https://vaxjotaxi.se/
+  logga: tillgangar/arkiv/2021/05/Vaxjo_Taxi-e1725384984337.png
+  niva: partner
