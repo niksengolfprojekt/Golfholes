@@ -138,10 +138,10 @@ meny_fore='''<div class="papper">
 meny_efter='''<div class="menykort-stort">
   <small>Ekbacka GK</small>
   <h3>Sponsormeny</h3>
-  <div class="ratt"><em>Förrätt · Exponering</em><span>Ert eget hål</span><span>Skylt på tee</span><span>Logga på hemsidan</span></div>
-  <div class="ratt"><em>Varmrätt · Aktivering</em><span>Hålutmaning för medlemmarna</span><span>Kickoff på banan</span><span>Golfkurs för personalen</span></div>
-  <div class="ratt"><em>Efterrätt · Värdskap</em><span>Sponsormiddag i klubbhuset</span><span>Greenfeekort till era kunder</span></div>
-  <p>Varje rätt förklarad. Klar att lägga på bordet.</p>
+  <div class="ratt"><em>Exponering</em><span>Ert eget hål</span><span>Skylt på tee</span><span>Logga på hemsidan</span></div>
+  <div class="ratt"><em>Aktivering</em><span>Hålutmaning för medlemmarna</span><span>Kickoff på banan</span><span>Golfkurs för personalen</span></div>
+  <div class="ratt"><em>Värdskap</em><span>Sponsormiddag i klubbhuset</span><span>Greenfeekort till era kunder</span></div>
+  <p>Varje sätt att synas förklarat. Klar att lägga på bordet.</p>
 </div>'''
 sida(23,"sponsormeny","Sponsormeny","Sponsormeny för golfklubbar: alla sätt att synas och vara med, samlade i en meny som klubben lägger på bordet hos varje företag.",
  "En meny som gör det lätt att säga ja.",

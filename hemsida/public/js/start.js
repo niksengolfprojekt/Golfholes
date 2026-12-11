@@ -57,7 +57,10 @@
       var geo = new THREE.PlaneGeometry(T.B, T.H, T.nx - 1, T.ny - 1), pa = geo.attributes.position;
       for (var i = 0; i < pa.count; i++) pa.setZ(i, hz[i] / 100);
       geo.computeVertexNormals();
-      var tex = new THREE.TextureLoader().load('/img/banrunda/karta.webp');
+      // Ingenting ritas förrän banbilden är laddad, annars syns banan som en svart platta.
+      var tex = new THREE.TextureLoader().load('/img/banrunda/karta.webp', function () {
+        t0 = performance.now(); sek.classList.add('laddad'); requestAnimationFrame(ruta);
+      }, undefined, reserv);
       tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       tex.encoding = THREE.sRGBEncoding;
       scene.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: tex })));
@@ -139,7 +142,6 @@
         });
         bytKort(f);
       }
-      requestAnimationFrame(ruta);
     }).catch(reserv);
   }
 

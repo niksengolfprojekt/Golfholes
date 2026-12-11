@@ -705,3 +705,6 @@ main{position:relative;z-index:1;background:var(--elfenben);box-shadow:0 30px 60
 .meny .delmeny a:hover,.meny .delmeny a[aria-current=page]{color:var(--brons)}
 .mobilmeny li.del-i-meny a{padding:10px 0 10px 18px;font-family:var(--text);font-size:15px;letter-spacing:.04em;text-transform:none;color:var(--pa-gront)}
 .mobilmeny[open] ul{max-height:calc(100svh - 70px);overflow-y:auto}
+/* Banrundan: duken tonar in först när banbilden är laddad (ingen svart ruta) */
+.runda .bana{opacity:0;transition:opacity .6s ease}
+.runda.laddad .bana{opacity:1}
