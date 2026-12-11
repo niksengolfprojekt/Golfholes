@@ -587,9 +587,9 @@ def ersatt(text: str, f: dict, hal: list[dict], oversikt: str) -> str:
 
 
 # ------------------------------------------------------------------ bygget
-def enfargslogga(kalla: Path, farg=(16, 32, 46)) -> Image.Image:
+def enfargslogga(kalla: Path, farg=(238, 230, 209)) -> Image.Image:
     """Gör en sponsorlogga enhetlig enligt klubbens grafiska profil: loggans form i en färg
-    (Djupglas), genomskinlig bakgrund, beskuren och centrerad i en ruta 360 x 180."""
+    (Sand, ljus mot mörk botten), genomskinlig bakgrund, beskuren och centrerad i en ruta 360 x 180."""
     import numpy as np
     im = Image.open(kalla)
     im.load()
