@@ -130,15 +130,16 @@ def _i_arstid(n: int, kalla: Path, markerad: Path, arstid: str) -> Path:
     from arstid import arstidsbild
 
     mark = Image.open(markerad).convert("RGBA")
-    malning = Image.open(kalla).convert("RGBA").resize(mark.size, Image.LANCZOS)
+    malning = _frilagg(Image.open(kalla).convert("RGBA").resize(mark.size, Image.LANCZOS))
     ny = arstidsbild(malning, arstid)
     a, b = np.asarray(mark).astype(np.int16), np.asarray(malning).astype(np.int16)
-    andrat = np.abs(a - b).max(-1) > 24
+    andrat = (np.abs(a - b).max(-1) > 24) & (a[..., 3] > 0)  # genomskinliga pixlar sparas utan färg i webp
     if andrat.mean() > 0.06:   # bilden passar inte målningen (t.ex. beskuren) – hellre sommarbilden än fel
         varningar.append(f"Hål {n}: {arstid} kunde inte färgas om – sommarbilden visas")
         return markerad
     skydd = Image.fromarray((andrat * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))
     ny.paste(mark, (0, 0), skydd)
+    ny.putalpha(mark.getchannel("A"))  # samma frilägg som den markerade bilden
     cache.parent.mkdir(parents=True, exist_ok=True)
     for gammal in cache.parent.glob(f"hal-{n:02d}-{arstid}-*.webp"):
         gammal.unlink()
@@ -146,11 +147,32 @@ def _i_arstid(n: int, kalla: Path, markerad: Path, arstid: str) -> Path:
     return cache
 
 
+FRILAGG_VERSION = b"frilagg-v2"
+
+
+def _frilagg(im: Image.Image) -> Image.Image:
+    """Alla hålbilder ska vara frilagda på samma sätt. Tio av de arton målade bilderna har en
+    inbakad mörkblå bakgrund (ingen genomskinlighet) och syns då som hårda rutor bredvid de
+    frilagda. Bakgrundsfärgen läses från bildens kant och tonas bort mjukt; själva hålet rörs inte."""
+    import numpy as np
+
+    a = np.asarray(im).astype(np.float32)
+    hornen = [a[0, 0, 3], a[0, -1, 3], a[-1, 0, 3], a[-1, -1, 3]]
+    if min(hornen) < 250:  # redan frilagd
+        return im
+    kant = np.concatenate([a[:4, :, :3].reshape(-1, 3), a[-4:, :, :3].reshape(-1, 3),
+                           a[:, :4, :3].reshape(-1, 3), a[:, -4:, :3].reshape(-1, 3)])
+    bg = np.median(kant, axis=0)
+    d = np.sqrt(((a[..., :3] - bg) ** 2).sum(axis=2))
+    a[..., 3] = np.clip((d - 9.0) * (255.0 / 34.0), 0, 255)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
 def _markerad(n: int, kalla: Path) -> Path:
     """Hålbilden med tees inritade (romb + namn), sparad i cache/ så att bygget går utan Lantmäteriets data.
     Nyckeln är bildens och hålfilens innehåll: ändras någon av dem ritas bilden om."""
     halfil = KLUBB / f"hal-{n:02d}.yaml"
-    nyckel = hashlib.sha1(kalla.read_bytes() + (halfil.read_bytes() if halfil.exists() else b"")).hexdigest()[:10]
+    nyckel = hashlib.sha1(kalla.read_bytes() + (halfil.read_bytes() if halfil.exists() else b"") + FRILAGG_VERSION).hexdigest()[:10]
     cache = CACHE / f"hal-{n:02d}-{nyckel}.webp"
     if cache.exists():
         return cache
@@ -175,7 +197,7 @@ def _markerad(n: int, kalla: Path) -> Path:
             varningar.append(f"Hål {n}: kunde inte rita tees ({fel.__class__.__name__}: {fel}) – bilden visas utan tees")
     else:
         varningar.append(f"Hål {n}: Lantmäteriets data eller hålfil saknas här – bilden visas utan inritade tees")
-    im = Image.open(ut or kalla).convert("RGBA")
+    im = _frilagg(Image.open(ut or kalla).convert("RGBA"))
     if im.height > BILDHOJDER[-1]:
         im = im.resize((round(im.width * BILDHOJDER[-1] / im.height), BILDHOJDER[-1]), Image.LANCZOS)
     for gammal in CACHE.glob(f"hal-{n:02d}-*.webp"):

@@ -11,7 +11,7 @@ meny:
 
 **Hålöversikt (banguide) över Glasrikets GK:s 18-hålsbana (utgåva 2025)**
 
-![Glasrikets GK Översikt av banan och viktig information](/arkiv/2025/04/H0-StorOversikt-FLAT-2-2025.jpg)[VIDEOÖVERSIKT 18 HÅL](https://www.youtube.com/playlist?list=PLYHXnc_PEc2I7KuWQG2NupGSCmmOP3raW)
+![Glasrikets GK Översikt av banan och viktig information](/arkiv/2025/04/H0-StorOversikt-FLAT-2-2025.jpg)
 
 På grund av ny layout av bunkrar på hål 4, 7 och 13 så stämmer inte filmerna på dessa hål med verkligheten.
 På hål 3 har gångvägen på vänster sida om green kommit närmare greenområdet.

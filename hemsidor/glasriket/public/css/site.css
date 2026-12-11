@@ -167,17 +167,19 @@ address{font-style:normal;margin:0 0 1em}
 .hk-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media (min-width:700px){.hk-lista{grid-template-columns:repeat(3,1fr);gap:16px}}
 @media (min-width:1000px){.hk-lista{grid-template-columns:repeat(4,1fr);gap:20px}}
-.hk{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--natt);background:var(--vit);border-radius:var(--radie);overflow:hidden;transition:transform .2s,box-shadow .2s}
-.sek-ljus .hk{background:var(--dimma)}
-.hk:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(16,32,46,.12);color:var(--natt)}
-.hk-bild{aspect-ratio:4/5;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14px 10px 4px;background:radial-gradient(closest-side at 50% 50%,#fff 0%,rgba(255,255,255,.6) 55%,rgba(255,255,255,0) 100%)}
-.hk-bild img{width:100%;height:100%;object-fit:contain}
+/* Hålbilderna är målade för mörk botten (kvällsljus, mörk skogskant): korten är därför nattblå, så att
+   skogens skuggor smälter in i stället för att bli gråa fläckar mot ljus sand. */
+.hk{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--dimma);background:var(--natt);border-radius:var(--radie);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.sek-ljus .hk{background:var(--natt)}
+.hk:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(16,32,46,.28);color:var(--dimma)}
+.hk-bild{aspect-ratio:4/5;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14px 10px 4px;background:radial-gradient(closest-side at 50% 52%,rgba(156,201,195,.16) 0%,rgba(156,201,195,0) 100%)}
+.hk-bild img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
 .hk-tom{background:radial-gradient(ellipse at 50% 45%,rgba(156,201,195,.35) 0%,rgba(156,201,195,0) 70%);padding:0;border-bottom:1px solid var(--linje)}
-.hk-tom span{font:400 clamp(72px,16vw,120px)/1 var(--serif);color:var(--djup);opacity:.35;letter-spacing:-.03em}
+.hk-tom span{font:400 clamp(72px,16vw,120px)/1 var(--serif);color:var(--is);opacity:.35;letter-spacing:-.03em}
 .hk-text{display:grid;gap:2px;padding:12px 14px 16px}
 .hk-nr{font:500 22px/1.1 var(--serif)}
-.hk-fakta{font:600 15px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--sjo-text)}
-.hk-rubrik{font-size:16px;line-height:1.35;color:var(--text-2);margin-top:4px}
+.hk-fakta{font:600 15px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--glod)}
+.hk-rubrik{font-size:16px;line-height:1.35;color:rgba(238,230,209,.82);margin-top:4px}
 
 /* banöversikt */
 .oversikt-ram{margin:0;background:#FAF6EE;border-radius:var(--radie);padding:12px;box-shadow:0 20px 50px rgba(16,32,46,.12)}
@@ -442,7 +444,7 @@ address{font-style:normal;margin:0 0 1em}
 .alla-rull{overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gutter) 20px;scroll-padding:0 var(--gutter)}
 .alla-rull .hk-lista{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,62vw);grid-template-columns:none;gap:16px;width:max-content}
 .alla-rull .hk-lista li{scroll-snap-align:start}
-@media (min-width:700px){.alla-rull .hk-lista{grid-auto-columns:240px}}
+@media (min-width:700px){.alla-rull .hk-lista{grid-auto-columns:272px}}
 /* Hål för hål: hålbilderna växer fram i tur och ordning när raden kommer in i bild */
 .js .alla-rull[data-visa]{opacity:1;transform:none}
 .js .alla-rull .hk-bild img{opacity:0;transform:translateY(24px) scale(.82);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 80ms)}
@@ -569,10 +571,12 @@ address{font-style:normal;margin:0 0 1em}
 .gv-lista span{font-size:16px;color:rgba(238,230,209,.82);line-height:1.35}
 .gv-lista .gv-boka a{background:var(--glod);border-color:var(--glod);color:var(--natt)}
 .gv-lista .gv-boka span{color:var(--natt)}
+.gv-lista .gv-boka{grid-column:1/-1}
+.gv-lista .gv-senior a{border-color:var(--glod)}
 .gv-fler{display:flex;flex-wrap:wrap;gap:8px 10px;margin:18px 0 0;padding:0;list-style:none}
 .gv-fler a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(238,230,209,.35);color:var(--dimma);text-decoration:none;font-weight:500}
 .gv-fler a:hover{border-color:var(--glod);color:var(--vit)}
-@media (min-width:900px){.gv-lista{grid-template-columns:repeat(4,1fr)}.gv-lista a{min-height:104px;padding:18px 20px}}
+@media (min-width:900px){.gv-lista{grid-template-columns:repeat(5,1fr)}.gv-lista .gv-boka{grid-column:auto}.gv-lista a{min-height:104px;padding:18px 20px}}
 .nytt{background:var(--vit);padding:64px 0}
 .nytt-grid{display:grid;gap:24px}
 .nytt h2{font-size:clamp(32px,4vw,46px)}

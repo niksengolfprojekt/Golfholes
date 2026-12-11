@@ -12,7 +12,6 @@ avdelningar:
       - {sida: "aktuell-baninformation", namn: "Banstatus", text: "Är banan öppen? Vad gäller just nu?"}
       - {lank: "/greenfee/", namn: "Greenfee och bokning", text: "Priser, betalning och bokningsregler"}
       - {lank: "/banan/", namn: "Banguide", text: "Alla 18 hål med tees, längder och pro:ns råd"}
-      - {lank: "https://www.youtube.com/playlist?list=PLYHXnc_PEc2I7KuWQG2NupGSCmmOP3raW", namn: "Filmer över alla 18 hål", text: "Obs: bunkrarna på hål 4, 7 och 13 har ändrats sedan filmerna gjordes"}
       - {sida: "18-halsbanan", namn: "Vår bana – en ”Lisa för själen”"}
       - {sida: "vara-banor", namn: "Slope och scorekort"}
       - {sida: "lokala-regler", namn: "Lokala regler"}
