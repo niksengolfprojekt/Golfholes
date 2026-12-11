@@ -112,7 +112,7 @@ skript: start
     <div class="rubrik">
       <h2>Samma hål. Nu värt att sätta sitt <em>namn</em> på.</h2>
     </div>
-    <figure class="jamfor" style="--x:100%">
+    <figure class="jamfor hal" data-vila="24" style="--x:100%">
       <div class="yta fore" aria-hidden="true">
         <img src="/img/fore-efter/hal-07-fore.webp" alt="" width="587" height="1600">
         <div class="info">
@@ -153,10 +153,10 @@ skript: start
       <h2>Ett hål. Överallt där golfarna tittar.</h2>
     </div>
     <div class="delar fyra">
-      <div class="del"><div class="bild minikort" role="img" aria-label="Hålkort för hål 7 med hålbild, par, längder per tee och PRO:ns råd"><img src="/img/hal/hal-07.webp" alt="" width="404" height="1100" loading="lazy"><div><b>7</b><span>Par 4 · Index 5</span><span>372 · 341 · 298 m</span><p>Rakt och smalt mellan tallarna. Sikta mot vänsterkanten.</p></div></div><h3>Hålguider</h3><p>Varje hål i sin bästa dager, med längder, index och PRO:ns råd. Inramat i klubbhuset, i fickan på tee.</p></div>
-      <div class="del"><div class="bild" style="background-image:url(/img/skylt-tee.webp)" role="img" aria-label="Mörkgrön teeskylt vid en tee i skogen"></div><h3>Skyltar på tee</h3><p>Hålet och sponsorn precis där golfaren stannar, andas ut och tar sikte.</p></div>
-      <div class="del"><div class="bild menykort" role="img" aria-label="En sponsormeny i tre delar: exponering, aktivering och värdskap"><small>Sponsormeny</small><b>Exponering</b><span>Ert eget hål</span><span>Skylt på tee</span><b>Aktivering</b><span>Hålutmaning</span><b>Värdskap</b><span>Sponsormiddag</span></div><h3>Sponsormenyn</h3><p>Hålen, skyltarna och ett tjugotal andra sätt att synas, samlade i en meny som klubben lägger på bordet hos varje företag. Vi tar fram den tillsammans med er.</p></div>
-      <div class="del"><div class="bild" style="background-image:url(/img/klubbhus-skarm.webp)" role="img" aria-label="Hålbild på en skärm i ett klubbhus"></div><h3>Profil, hemsida och flöde</h3><p>En profil, en hemsida och ett flöde lika genomarbetade som banan. Varje dag, utan att ni behöver tänka på det.</p></div>
+      <div class="del"><div class="bild minikort" role="img" aria-label="Hålkort för hål 7 med hålbild, par, längder per tee och PRO:ns råd"><img src="/img/hal/hal-07.webp" alt="" width="404" height="1100" loading="lazy"><div><b>7</b><span>Par 4 · Index 5</span><span>372 · 341 · 298 m</span><p>Rakt och smalt mellan tallarna. Sikta mot vänsterkanten.</p></div></div><h3><a href="/golfklubbar/halguider/">Hålguider</a></h3><p>Varje hål i sin bästa dager, med längder, index och PRO:ns råd. Inramat i klubbhuset, i fickan på tee.</p><span class="mer" aria-hidden="true">Se före och efter &rarr;</span></div>
+      <div class="del"><div class="bild" style="background-image:url(/img/skylt-tee.webp)" role="img" aria-label="Mörkgrön teeskylt vid en tee i skogen"></div><h3><a href="/golfklubbar/skyltar/">Skyltar på tee</a></h3><p>Hålet och sponsorn precis där golfaren stannar, andas ut och tar sikte.</p><span class="mer" aria-hidden="true">Se före och efter &rarr;</span></div>
+      <div class="del"><div class="bild menykort" role="img" aria-label="En sponsormeny i tre delar: exponering, aktivering och värdskap"><small>Sponsormeny</small><b>Exponering</b><span>Ert eget hål</span><span>Skylt på tee</span><b>Aktivering</b><span>Hålutmaning</span><b>Värdskap</b><span>Sponsormiddag</span></div><h3><a href="/golfklubbar/sponsormeny/">Sponsormenyn</a></h3><p>Hålen, skyltarna och ett tjugotal andra sätt att synas, samlade i en meny som klubben lägger på bordet hos varje företag. Vi tar fram den tillsammans med er.</p><span class="mer" aria-hidden="true">Se före och efter &rarr;</span></div>
+      <div class="del"><div class="bild" style="background-image:url(/img/klubbhus-skarm.webp)" role="img" aria-label="Hålbild på en skärm i ett klubbhus"></div><h3><a href="/golfklubbar/profil/">Profil, hemsida och flöde</a></h3><p>En profil, en hemsida och ett flöde lika genomarbetade som banan. Varje dag, utan att ni behöver tänka på det.</p><span class="mer" aria-hidden="true">Se före och efter &rarr;</span></div>
     </div>
     <a class="lank-pil" href="/golfklubbar/">Hela klubbpaketet</a>
   </div>
@@ -226,7 +226,7 @@ skript: start
           <input id="kalk-hal" type="range" min="1" max="18" value="12"></label>
         <label for="kalk-pris">Klubbens pris per hål och år <output id="kalk-pris-ut" for="kalk-pris">10 000 kr</output>
           <input id="kalk-pris" type="range" min="2500" max="25000" step="500" value="10000"></label>
-        <div class="summa" aria-live="polite"><span class="over">Sponsorintäkt per år</span><strong id="kalk-summa">120 000 kr</strong></div>
+        <div class="summa" aria-live="polite"><span class="over">Räkneexempel: sponsorintäkt per år</span><strong id="kalk-summa">120 000 kr</strong></div>
         <p class="notering">Ett räkneexempel, inget löfte. Hur många hål som säljs och till vilket pris avgör klubben och de lokala företagen.</p>
       </div>
     </div>
@@ -235,12 +235,11 @@ skript: start
 
 <section class="sek">
   <div class="inne">
-    <span class="over">Säsongen 2027</span>
     <div class="referens">
       <div class="text">
-        <h3>Bli en av de första</h3>
-        <p>Vi tar bara in ett fåtal klubbar inför premiären 2027, så att varje klubb får vår fulla uppmärksamhet. Vill ni stå klara när banan öppnar? Hör av er nu.</p>
-        <a class="knapp" href="/kontakt/">Boka en visning</a>
+        <h3>Låt oss visa vad vi kan göra för er klubb.</h3>
+        <p>Berätta om banan, sponsorerna och det ni vill få ut av säsongen. Så kommer vi tillbaka med ett konkret förslag på hur det kan se ut hos er, med era egna hål i fokus.</p>
+        <a class="knapp" href="/kontakt/">Kontakta oss</a>
       </div>
       <div class="bild" style="background-image:url(/img/referens-host.webp)" role="img" aria-label="Fairway i höstfärger mellan björkar och granar"></div>
     </div>

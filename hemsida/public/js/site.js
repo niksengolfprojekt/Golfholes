@@ -100,11 +100,68 @@
       var f = Math.max(0, Math.min(1, (window.innerHeight - botten) / Math.min(fot.offsetHeight, window.innerHeight)));
       fot.style.setProperty('--f', stilla ? 1 : f.toFixed(3));
       // Dölj den fasta knappen när före/efter-kortet (med egen knapp) eller sidfoten syns.
-      var hj = document.querySelector('.foreefter'), rh = hj && hj.getBoundingClientRect(), iHjalte = rh && rh.top < window.innerHeight * .5 && rh.bottom > window.innerHeight * .5;
+      var hj = document.querySelector('.foreefter, .jamforsek'), rh = hj && hj.getBoundingClientRect(), iHjalte = rh && rh.top < window.innerHeight * .5 && rh.bottom > window.innerHeight * .5;
       if (boka) boka.classList.toggle('gomd', f > .25 || !!iHjalte);
     };
     addEventListener('scroll', lyft, { passive: true });
     addEventListener('resize', passa);
     passa();
   }
+  // ---------------- Före/efter-reglagen (startsidan och delsidorna) ----------------
+  // Kortet börjar i den stela gamla banguiden, glider själv över till TACADA-versionen
+  // och stannar på mitten. Sedan drar besökaren själv (mus, finger eller piltangenter).
+  document.querySelectorAll('.jamfor').forEach(function (jam) {
+    var reg = jam.querySelector('.reglage'), animerar = null;
+    function satt(x) {
+      x = Math.max(0, Math.min(100, x));
+      jam.style.setProperty('--x', x + '%');
+      jam.style.setProperty('--of', x > 12 ? 1 : 0);
+      jam.style.setProperty('--oe', x < 88 ? 1 : 0);
+      jam.style.setProperty('--hv', x > 0.5 && x < 99.5 ? 1 : 0);
+      reg.value = Math.round(x);
+    }
+    function stopp() { if (animerar) { cancelAnimationFrame(animerar); animerar = null; } }
+    function glid(fran, till, ms, sedan) {
+      var t0 = performance.now(), e = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      (function ruta(nu) {
+        var t = Math.min(1, (nu - t0) / ms);
+        satt(fran + (till - fran) * e(t));
+        if (t < 1) animerar = requestAnimationFrame(ruta); else { animerar = null; if (sedan) sedan(); }
+      })(t0);
+    }
+    function franPekare(ev) {
+      var r = jam.getBoundingClientRect();
+      satt((ev.clientX - r.left) / r.width * 100);
+    }
+    var drar = false, startX = 0, startY = 0, last = false;
+    jam.addEventListener('pointerdown', function (ev) {
+      stopp(); drar = true; startX = ev.clientX; startY = ev.clientY; last = ev.pointerType === 'mouse';
+      if (last) { franPekare(ev); jam.setPointerCapture(ev.pointerId); }
+    });
+    jam.addEventListener('pointermove', function (ev) {
+      if (!drar) return;
+      if (!last) {
+        // På mobil: lås först när rörelsen är tydligt i sidled, annars får sidan scrolla.
+        if (Math.abs(ev.clientX - startX) < 8 || Math.abs(ev.clientX - startX) < Math.abs(ev.clientY - startY)) return;
+        last = true; try { jam.setPointerCapture(ev.pointerId); } catch (e) {}
+      }
+      franPekare(ev);
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { jam.addEventListener(n, function (ev) { if (drar && !last && ev.type === 'pointerup' && Math.abs(ev.clientX - startX) < 8 && Math.abs(ev.clientY - startY) < 8) franPekare(ev); drar = false; last = false; }); });
+    reg.addEventListener('input', function () { stopp(); satt(+reg.value); });
+    if (stilla) satt(50);
+    else {
+      satt(100);
+      var img = jam.querySelector('.efter img');
+      if (!img) { img = { complete: true }; }
+      var kor = function () { setTimeout(function () { if (drar) return; glid(100, 0, 2600, function () { setTimeout(function () { if (!drar) glid(0, +(jam.dataset.vila || 50), 1100); }, 700); }); }, 400); };
+      // Spela när kortet kommer in i bild (det ligger en bit ner på sidan).
+      var vantaPaSikt = function () {
+        if (!('IntersectionObserver' in window)) return kor();
+        var io2 = new IntersectionObserver(function (p) { if (p[0].isIntersecting) { io2.disconnect(); kor(); } }, { threshold: .6 });
+        io2.observe(jam);
+      };
+      if (img.complete) vantaPaSikt(); else { img.addEventListener('load', vantaPaSikt); img.addEventListener('error', function () { satt(50); }); }
+    }
+  });
 })();
