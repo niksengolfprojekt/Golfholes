@@ -57,7 +57,10 @@
       var geo = new THREE.PlaneGeometry(T.B, T.H, T.nx - 1, T.ny - 1), pa = geo.attributes.position;
       for (var i = 0; i < pa.count; i++) pa.setZ(i, hz[i] / 100);
       geo.computeVertexNormals();
-      var tex = new THREE.TextureLoader().load('/img/banrunda/karta.webp');
+      // Ingenting ritas förrän banbilden är laddad, annars syns banan som en svart platta.
+      var tex = new THREE.TextureLoader().load('/img/banrunda/karta.webp', function () {
+        t0 = performance.now(); sek.classList.add('laddad'); requestAnimationFrame(ruta);
+      }, undefined, reserv);
       tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       tex.encoding = THREE.sRGBEncoding;
       scene.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: tex })));
@@ -139,7 +142,6 @@
         });
         bytKort(f);
       }
-      requestAnimationFrame(ruta);
     }).catch(reserv);
   }
 
@@ -232,26 +234,4 @@
     } else spela();
   }
 
-  // ---------------- Skylten byggs ----------------
-  var bygge = document.getElementById('skyltbygge');
-  if (bygge) {
-    var plattor = [].slice.call(bygge.querySelectorAll('.platta'));
-    var rader = [].slice.call(bygge.querySelectorAll('li'));
-    // Varje platta kommer från sitt håll och landar på stolparna.
-    var fran = [{ x: 0, y: -70, r: -8 }, { x: 60, y: 0, r: 6 }, { x: 0, y: 70, r: 4 }];
-    function bygg() {
-      if (!synlig(bygge)) return;
-      var f = framsteg(bygge);
-      plattor.forEach(function (pl, i) {
-        var t = Math.max(0, Math.min(1, (f - .06 - i * .27) / .2));
-        if (stilla) t = t > 0 ? 1 : 0;
-        var e = 1 - Math.pow(1 - t, 3), o = fran[i];
-        pl.style.opacity = Math.min(1, t * 2.5);
-        pl.style.transform = 'translate(' + (o.x * (1 - e)) + 'vw,' + (o.y * (1 - e)) + 'vh) rotate(' + (o.r * (1 - e)) + 'deg)';
-      });
-      var aktivRad = Math.max(0, Math.min(2, Math.floor((f - .06) / .27)));
-      rader.forEach(function (r, i) { r.classList.toggle('pa', i <= aktivRad); });
-    }
-    addEventListener('scroll', bygg, { passive: true }); addEventListener('resize', bygg); bygg();
-  }
 })();

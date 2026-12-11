@@ -14,3 +14,9 @@
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Om oss-sidan togs bort 2026-12-11 (Eric). Gamla länkar går till startsidan.
+[[redirects]]
+  from = "/om/*"
+  to = "/"
+  status = 301

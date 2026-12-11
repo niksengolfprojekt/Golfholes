@@ -28,10 +28,19 @@ BOLAG = {
 }
 # ------------------------------------------------------------------------------------
 
+# Eric 2026-12-11: varje del i klubbpaketet ska synas i menyn.
+DELAR = [
+    ("golfklubbar/halguider/", "Hålguider"),
+    ("golfklubbar/skyltar/", "Skyltar på tee"),
+    ("golfklubbar/sponsormeny/", "Sponsormeny"),
+    ("golfklubbar/profil/", "Grafisk profil"),
+    ("golfklubbar/hemsida/", "Hemsida"),
+    ("golfklubbar/sociala-medier/", "Sociala medier"),
+]
+
 MENY = [
     ("golfklubbar/", "Golfklubbar"),
     ("halsponsorer/", "Hålsponsorer"),
-    ("om/", "Om oss"),
     ("kontakt/", "Kontakt"),
 ]
 
@@ -65,9 +74,19 @@ def ersatt(text):
 
 def bygg_sida(meta, kropp, ordmarke):
     sokvag = meta["sokvag"]
-    meny = "".join(
-        f'<li><a href="/{u}"{" aria-current=\"page\"" if sokvag == u else ""}>{n}</a></li>' for u, n in MENY
-    )
+    def lank(u, n):
+        return f'<li><a href="/{u}"{" aria-current=\"page\"" if sokvag == u else ""}>{n}</a></li>'
+    delar = "".join(lank(u, n) for u, n in DELAR)
+    meny = mobil = ""
+    for u, n in MENY:
+        if u == "golfklubbar/":
+            inne = " inne-i" if sokvag.startswith("golfklubbar/") else ""
+            meny += (f'<li class="med-delar{inne}"><a href="/{u}"{" aria-current=\"page\"" if sokvag == u else ""}>{n}</a>'
+                     f'<ul class="delmeny">{delar}</ul></li>')
+            mobil += lank(u, n) + delar.replace("<li>", '<li class="del-i-meny">')
+        else:
+            meny += lank(u, n)
+            mobil += lank(u, n)
     ljus = meta.get("huvud") == "ljus"
     over = meta.get("huvud") == "over"
     skript = ""
@@ -75,6 +94,9 @@ def bygg_sida(meta, kropp, ordmarke):
         # Banrundan och hålrullen på startsidan. three.js laddas bara här.
         skript = ('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>\n'
                   '<script src="/js/start.js" defer></script>\n')
+    elif meta.get("skript") == "hal":
+        # Hålrullen och slag för slag på hålguidesidan, utan three.js.
+        skript = '<script src="/js/start.js" defer></script>\n'
     boka = "" if sokvag.startswith("kontakt/") else '<a class="bokaknapp" href="/kontakt/">Boka en visning</a>\n'
     robots = "" if LANSERAD else '<meta name="robots" content="noindex, nofollow">\n'
     url = DOMAN + "/" + sokvag
@@ -105,7 +127,7 @@ def bygg_sida(meta, kropp, ordmarke):
   <div class="inne">
     <a class="ordmarke" href="/" aria-label="TACADA, till startsidan">{ordmarke}</a>
     <nav class="meny" aria-label="Huvudmeny"><ul>{meny}</ul></nav>
-    <details class="mobilmeny"><summary>Meny</summary><ul>{meny}</ul></details>
+    <details class="mobilmeny"><summary>Meny</summary><ul>{mobil}</ul></details>
   </div>
 </header>
 <main id="innehall">
@@ -113,14 +135,18 @@ def bygg_sida(meta, kropp, ordmarke):
 </main>
 <footer class="fot">
   <div class="inne">
+    <div class="final">
+      <p class="slogan" aria-hidden="true">Vi skapar värde <em>till varje hål.</em></p>
+      <a class="knapp" href="/kontakt/">Boka en visning</a>
+    </div>
     <div class="topp">
       <div style="display:grid;gap:14px;align-content:start">
         <a class="ordmarke" href="/" aria-label="TACADA, till startsidan">{ordmarke}</a>
-        <p>Vi skapar värde till varje hål.</p>
+        <p class="visuellt-dold">Vi skapar värde till varje hål.</p>
       </div>
       <div><h2>Erbjudandet</h2><ul><li><a href="/golfklubbar/">För golfklubbar</a></li><li><a href="/halsponsorer/">För hålsponsorer</a></li></ul></div>
       <div><h2>Kontakt</h2><ul><li>{{{{epost}}}}</li><li>{{{{ort}}}}</li><li><a href="/kontakt/">Boka en visning</a></li></ul></div>
-      <div><h2>TACADA</h2><ul><li><a href="/om/">Om oss</a></li><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
+      <div><h2>TACADA</h2><ul><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
     </div>
     <div class="kallor">
       <span>Underlag: Ortofoto och Markhöjdmodell ©Lantmäteriet, bearbetat, CC BY 4.0.</span>
