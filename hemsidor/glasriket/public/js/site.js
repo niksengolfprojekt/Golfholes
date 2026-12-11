@@ -28,8 +28,37 @@
   // Startsidan: sidhuvudet är genomskinligt över entrébilden och blir fast när man skrollat förbi den
   var entre = document.querySelector('[data-entre]'), huvud = document.querySelector('.huvud');
   if (entre) {
-    var bild = entre.querySelector('.entre-bild'), klar = function () { entre.classList.add('klar'); };
-    if (bild && !bild.complete) { bild.addEventListener('load', klar); bild.addEventListener('error', klar); setTimeout(klar, 2500); } else klar();
+    var bild = entre.querySelector('.entre-bild'), rot = document.documentElement, intro = document.querySelector('[data-intro]');
+    var klar = function () { entre.classList.add('klar'); };
+    var kula = function () {
+      // Sigillets kristallkula öppnas: hålet i den blå sidan börjar i kulan och växer till hela skärmen
+      if (!rot.classList.contains('kula') || !intro || intro.dataset.igang) { klar(); return; }
+      intro.dataset.igang = '1';
+      try { sessionStorage.setItem('kula', '1'); } catch (x) {}
+      var sigill = intro.querySelector('img'), r = sigill.getBoundingClientRect();
+      var cx = r.left + r.width * 0.5, cy = r.top + r.height * 0.408, r0 = r.width * 0.137;
+      var maxR = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 2;
+      intro.style.setProperty('--x', cx + 'px'); intro.style.setProperty('--y', cy + 'px');
+      var t0 = performance.now(), fyll = 650, paus = 450, vaxa = 1500;
+      var lugnt = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      var steg = function (nu) {
+        var t = nu - t0, rad;
+        if (t < fyll) rad = r0 * lugnt(t / fyll);
+        else if (t < fyll + paus) rad = r0;
+        else {
+          if (!intro.classList.contains('oppnar')) { intro.classList.add('oppnar'); klar(); }
+          rad = r0 + (maxR - r0) * lugnt(Math.min(1, (t - fyll - paus) / vaxa));
+        }
+        intro.style.setProperty('--r', rad + 'px');
+        if (t < fyll + paus + vaxa) requestAnimationFrame(steg);
+        else { intro.remove(); rot.classList.add('oppen'); }
+      };
+      requestAnimationFrame(steg);
+    };
+    var start = function () { setTimeout(kula, rot.classList.contains('kula') ? 900 : 0); };
+    if (intro) intro.addEventListener('click', function () { t0skip(); });
+    var t0skip = function () { if (intro && intro.parentNode) { intro.remove(); rot.classList.add('oppen'); try { sessionStorage.setItem('kula', '1'); } catch (x) {} klar(); } };
+    if (bild && !bild.complete) { var en = false, g = function () { if (!en) { en = true; start(); } }; bild.addEventListener('load', g); bild.addEventListener('error', g); setTimeout(g, 2500); } else start();
   }
   if (entre && huvud) {
     var lage = function () { huvud.classList.toggle('pa-bild', entre.getBoundingClientRect().bottom > huvud.offsetHeight + 1); };

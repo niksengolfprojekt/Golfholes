@@ -277,6 +277,7 @@ def sida(meta: dict, kropp: str, f: dict) -> str:
 <link rel="preload" href="/fonts/hanken-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <script>try{{if(localStorage.getItem("textstorlek")==="stor")document.documentElement.classList.add("stor-text")}}catch(x){{}}</script>
+{'<script>try{if(!sessionStorage.getItem("kula")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("kula")}catch(x){}</script>' if sokvag == "" else ""}
 {statistik_skript()}</head>
 <body>
 <a class="hoppa" href="#innehall">Till innehållet</a>
@@ -586,8 +587,53 @@ def ersatt(text: str, f: dict, hal: list[dict], oversikt: str) -> str:
 
 
 # ------------------------------------------------------------------ bygget
+def enfargslogga(kalla: Path, farg=(16, 32, 46)) -> Image.Image:
+    """Gör en sponsorlogga enhetlig enligt klubbens grafiska profil: loggans form i en färg
+    (Djupglas), genomskinlig bakgrund, beskuren och centrerad i en ruta 360 x 180."""
+    import numpy as np
+    im = Image.open(kalla)
+    im.load()
+    rgba = im.convert("RGBA")
+    a = np.asarray(rgba).astype(np.float32)
+    alfa = a[..., 3] / 255
+    rgb = a[..., :3]
+    if alfa.min() < 0.9:
+        # Loggan har redan genomskinlig bakgrund: formen är det som syns. Vita delar på genomskinligt
+        # räknas också som form (de är gjorda för mörk botten).
+        # Mörka delar blir färg, ljusa delar försvinner (gul ruta, vit text på sköld osv.).
+        # Är loggan nästan helt ljus (gjord för mörk botten) blir hela formen färg.
+        lum = (rgb @ np.array([0.299, 0.587, 0.114])) / 255
+        tackt = alfa > 0.5
+        rr, kk = np.where(tackt)
+        tackning = tackt[rr.min():rr.max() + 1, kk.min():kk.max() + 1].mean() if len(rr) else 0
+        if tackning < 0.5 or np.median(lum[tackt]) > 0.82:
+            # Fristående form på genomskinlig botten: hela formen i en färg
+            mask = alfa
+        else:
+            mask = alfa * np.clip((0.62 - lum) / 0.25, 0, 1)
+    else:
+        kant = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+        bak = np.median(kant, axis=0)
+        avst = np.abs(rgb - bak).max(-1)
+        mask = np.clip((avst - 24) / 70, 0, 1)
+    if (mask > 0.15).any():
+        # Svaga färger (ljusblå, grå) blir lika mörka som resten
+        topp = np.percentile(mask[mask > 0.15], 95)
+        mask = np.clip(mask / max(topp, 0.05), 0, 1)
+    rader, kol = np.where(mask > 0.15)
+    if len(rader):
+        mask = mask[rader.min():rader.max() + 1, kol.min():kol.max() + 1]
+    m = Image.fromarray((mask * 255).astype(np.uint8), "L")
+    m.thumbnail((300, 120), Image.LANCZOS)
+    ut = Image.new("RGBA", (360, 180), farg + (0,))
+    lager = Image.new("RGBA", m.size, farg + (255,))
+    lager.putalpha(m)
+    ut.alpha_composite(lager, ((360 - m.width) // 2, (180 - m.height) // 2))
+    return ut
+
+
 def sponsorloggor() -> None:
-    """Sponsorernas loggor som lika stora småbilder (webp, 360 x 180, loggan centrerad på vitt)."""
+    """Sponsorernas loggor, alla i samma färg och storlek (klubbens profil)."""
     mapp = UT / "img" / "sponsorer"
     mapp.mkdir(parents=True, exist_ok=True)
     for sp in KS.sponsorer:
@@ -597,17 +643,9 @@ def sponsorloggor() -> None:
             varningar.append(f"Sponsor {sp['namn']}: logga saknas ({sp.get('logga')}) – namnet visas i stället")
             sp["utan_bild"] = True
             continue
-        if mal.exists() and mal.stat().st_mtime >= kalla.stat().st_mtime:
+        if mal.exists() and mal.stat().st_mtime >= max(kalla.stat().st_mtime, Path(__file__).stat().st_mtime):
             continue
-        with Image.open(kalla) as im:
-            im = im.convert("RGBA")
-            bbox = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
-            if bbox:
-                im = im.crop(bbox)
-            im.thumbnail((300, 130), Image.LANCZOS)
-            ram = Image.new("RGBA", (360, 180), (255, 255, 255, 255))
-            ram.alpha_composite(im, ((360 - im.width) // 2, (180 - im.height) // 2))
-            ram.convert("RGB").save(mal, "WEBP", quality=86)
+        enfargslogga(kalla).save(mal, "WEBP", quality=90)
 
 
 def bygg() -> list[str]:

@@ -7,8 +7,9 @@
 @font-face{font-family:"Hanken Grotesk";src:url(/fonts/hanken-600.woff2) format("woff2");font-weight:600;font-display:swap}
 
 :root{
-  --natt:#10202E; --djup:#1D4756; --sjo:#3F7F86; --sjo-text:#2C6870; --is:#9CC9C3; --dimma:#EEF3EC; --glod:#D9A441;
-  --vit:#F8FAF6; --text:#10202E; --text-2:#3A4E58; --linje:rgba(16,32,46,.14);
+  --natt:#10202E; --djup:#1D4756; --sjo:#6E8B5B; --sjo-text:#1D4756; --is:#9CC9C3; --dimma:#EEE6D1; --glod:#D49A4E;
+  --skog:#1F3A2E; --mossa:#6E8B5B; --glod-text:#8A6220;
+  --vit:#FAF6EC; --text:#10202E; --text-2:#3A4E58; --linje:rgba(16,32,46,.14);
   --serif:"Spectral",Georgia,"Times New Roman",serif;
   --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --gutter:20px; --max:1200px; --radie:14px;
@@ -41,8 +42,8 @@ address{font-style:normal;margin:0 0 1em}
 .knappar-center{justify-content:center}
 .knapp{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .knapp-glod{background:var(--glod);color:var(--natt)}
-.knapp-glod:hover{background:#E6B65A;color:var(--natt)}
-.knapp-ljus{background:rgba(238,243,236,.12);color:var(--dimma);border-color:rgba(238,243,236,.6);backdrop-filter:blur(4px)}
+.knapp-glod:hover{background:#DDAA66;color:var(--natt)}
+.knapp-ljus{background:rgba(238,230,209,.12);color:var(--dimma);border-color:rgba(238,230,209,.6);backdrop-filter:blur(4px)}
 .knapp-ljus:hover{background:var(--dimma);color:var(--natt)}
 .knapp-kontur{color:var(--natt);border-color:var(--natt)}
 .knapp-kontur:hover{background:var(--natt);color:var(--dimma)}
@@ -53,7 +54,7 @@ address{font-style:normal;margin:0 0 1em}
 .pil-ljus:hover{color:var(--dimma)}
 
 /* sidhuvud */
-.huvud{position:sticky;top:0;z-index:50;background:rgba(238,243,236,.96);backdrop-filter:saturate(1.4) blur(10px)}
+.huvud{position:sticky;top:0;z-index:50;background:rgba(238,230,209,.96);backdrop-filter:saturate(1.4) blur(10px)}
 .huvud .inne{display:flex;align-items:center;gap:16px;min-height:68px}
 .marke{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--natt);margin-right:auto}
 .marke img{width:44px;height:44px}
@@ -102,9 +103,9 @@ address{font-style:normal;margin:0 0 1em}
 .topprad a:hover{color:var(--glod)}
 .tp-status{display:flex;gap:8px;align-items:baseline;margin-right:auto;min-height:40px;align-items:center}
 .tp-status strong{color:var(--glod);font-weight:600}
-.tp-status span{text-decoration:underline;text-decoration-color:rgba(238,243,236,.4);text-underline-offset:3px}
+.tp-status span{text-decoration:underline;text-decoration-color:rgba(238,230,209,.4);text-underline-offset:3px}
 .tp-tel{font-weight:600;white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:.3em}
-.tp-text{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(238,243,236,.55);background:transparent;color:var(--dimma);font:600 16px/1 var(--sans);cursor:pointer}
+.tp-text{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(238,230,209,.55);background:transparent;color:var(--dimma);font:600 16px/1 var(--sans);cursor:pointer}
 .tp-text:hover{border-color:var(--glod);color:var(--glod)}
 .tp-text[aria-pressed="true"]{background:var(--glod);border-color:var(--glod);color:var(--natt)}
 @media (max-width:599px){.tp-dolj{display:none}.topprad{font-size:15px}.tp-status{flex-basis:100%;margin:0}}
@@ -118,12 +119,12 @@ address{font-style:normal;margin:0 0 1em}
 .hjalte-text{position:relative;z-index:1;padding-top:120px;padding-bottom:48px}
 .hjalte h1{color:var(--vit);max-width:12ch}
 .hjalte .over{color:var(--dimma)}
-.hjalte .ingress{color:rgba(248,250,246,.92);max-width:36ch}
+.hjalte .ingress{color:rgba(250,246,236,.92);max-width:36ch}
 .hjalte-lag{min-height:min(70vh,640px)}
 @media (min-width:800px){.hjalte-text{padding-bottom:80px}}
 
 /* faktarad */
-.fakta{background:var(--natt);color:var(--dimma);border-top:1px solid rgba(238,243,236,.12)}
+.fakta{background:var(--natt);color:var(--dimma);border-top:1px solid rgba(238,230,209,.12)}
 .fakta-rad{display:grid;grid-template-columns:repeat(2,1fr);margin:0;padding:8px 0}
 .fakta-rad div{padding:18px 4px}
 .fakta-rad dt{font:600 14px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--is)}
@@ -138,7 +139,7 @@ address{font-style:normal;margin:0 0 1em}
 .sek-djup{background:var(--djup);color:var(--dimma)}
 .sek-djup h2,.sek-djup h3{color:var(--vit)}
 .sek-djup .over{color:var(--is)}
-.sek-djup p{color:rgba(238,243,236,.9)}
+.sek-djup p{color:rgba(238,230,209,.9)}
 .sek-huvud{display:grid;gap:8px;margin-bottom:32px}
 .sek-huvud h2{margin:0}
 .mer{margin:28px 0 0}
@@ -314,7 +315,7 @@ address{font-style:normal;margin:0 0 1em}
 .tack-sigill{margin:0 auto 20px}
 
 /* sidfot */
-.fot{background:var(--natt);color:rgba(238,243,236,.85);padding:56px 0 32px;font-size:16px}
+.fot{background:var(--natt);color:rgba(238,230,209,.85);padding:56px 0 32px;font-size:16px}
 .fot a{color:var(--dimma);text-decoration:none}
 .fot a:hover{color:var(--glod)}
 .fot h2{font:500 20px/1.3 var(--serif);color:var(--is);margin:0 0 12px}
@@ -323,7 +324,7 @@ address{font-style:normal;margin:0 0 1em}
 .fot-marke{grid-column:1/-1;display:flex;gap:16px;align-items:center}
 .fot-marke img{width:80px;height:80px}
 .fot-marke p{margin:0;max-width:24ch;font:400 18px/1.4 var(--serif);color:var(--dimma)}
-.kallor{margin-top:40px;display:grid;gap:4px;font-size:15px;color:rgba(238,243,236,.72)}
+.kallor{margin-top:40px;display:grid;gap:4px;font-size:15px;color:rgba(238,230,209,.72)}
 @media (min-width:900px){.fot-topp{grid-template-columns:1.4fr 1fr 1fr 1fr}.fot-marke{grid-column:auto;flex-direction:column;align-items:flex-start}.fot-marke img{width:96px;height:96px}}
 
 
@@ -348,7 +349,7 @@ address{font-style:normal;margin:0 0 1em}
 .entre-sigill{width:64px;height:64px;margin:0 0 20px;animation:stig 1.1s 1.25s cubic-bezier(.2,.7,.2,1) both}
 .entre h1{color:var(--vit);font-size:clamp(44px,7.4vw,112px);line-height:.98;letter-spacing:-.02em;margin:0 0 .3em;animation:stig 1.1s 1.35s cubic-bezier(.2,.7,.2,1) both}
 .entre h1 span,.entre-ingress span{display:block}
-.entre-ingress{font:400 clamp(17px,1.7vw,21px)/1.55 var(--sans);color:rgba(248,250,246,.92);max-width:36ch;margin:0 0 28px;animation:stig 1.1s 1.45s cubic-bezier(.2,.7,.2,1) both}
+.entre-ingress{font:400 clamp(17px,1.7vw,21px)/1.55 var(--sans);color:rgba(250,246,236,.92);max-width:36ch;margin:0 0 28px;animation:stig 1.1s 1.45s cubic-bezier(.2,.7,.2,1) both}
 .entre-ingress span{margin-top:8px;font:italic 400 1.12em/1.4 var(--serif);color:var(--vit)}
 .entre-knappar{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:0;animation:stig 1.1s 1.55s cubic-bezier(.2,.7,.2,1) both}
 @keyframes oppna{from{clip-path:circle(22vmin at 50% 46%)}to{clip-path:circle(150vmax at 50% 46%)}}
@@ -366,8 +367,8 @@ address{font-style:normal;margin:0 0 1em}
 .huvud.pa-bild{background:transparent;backdrop-filter:none}
 .huvud.pa-bild .marke{opacity:0;pointer-events:none}
 .huvud.pa-bild .meny a{color:var(--vit)}
-.huvud.pa-bild .meny a:hover{background:rgba(248,250,246,.14)}
-.huvud.pa-bild .mobilmeny:not([open])>summary{color:var(--vit);border-color:rgba(248,250,246,.7)}
+.huvud.pa-bild .meny a:hover{background:rgba(250,246,236,.14)}
+.huvud.pa-bild .mobilmeny:not([open])>summary{color:var(--vit);border-color:rgba(250,246,236,.7)}
 .huvud.pa-bild:has(.mobilmeny[open]){background:var(--dimma)}
 
 /* Banan: hela banan ovanifrån i dagens årstid, varje siffra zoomar in på hålet */
@@ -428,7 +429,7 @@ address{font-style:normal;margin:0 0 1em}
 .sig-nr{font:400 48px/1 var(--serif);color:var(--glod);margin:0 0 10px;display:flex;align-items:baseline;gap:14px}
 .sig-nr span{font:500 16px/1.3 var(--sans);color:var(--is)}
 .sig-text h3{color:var(--vit);font-size:26px;line-height:1.15;margin:0 0 10px}
-.sig-text p:last-child{color:rgba(248,250,246,.86);margin:0;max-width:44ch}
+.sig-text p:last-child{color:rgba(250,246,236,.86);margin:0;max-width:44ch}
 @media (min-width:900px){
   .signatur{padding:120px 0}
   .sig-lista{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -542,14 +543,14 @@ address{font-style:normal;margin:0 0 1em}
 
 /* Sponsorer: tack i sidfoten på varje sida, stor vägg på start och sponsorsidan */
 .sp-rutor{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.sp-rutor a,.sp-ruta{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;box-sizing:border-box;background:#fff;border-radius:12px;padding:10px;text-decoration:none;color:var(--natt);border:1.5px solid transparent;transition:border-color .15s,transform .15s}
+.sp-rutor a,.sp-ruta{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;box-sizing:border-box;background:var(--dimma);border-radius:12px;padding:10px;text-decoration:none;color:var(--natt);border:1.5px solid transparent;transition:border-color .15s,transform .15s}
 .sp-rutor a:hover{border-color:var(--glod);transform:translateY(-2px)}
 .sp-rutor img{width:100%;height:auto;aspect-ratio:2/1;object-fit:contain}
 .sp-text{display:flex;align-items:center;justify-content:center;aspect-ratio:2/1;width:100%;font:500 18px/1.2 var(--serif);text-align:center}
 .sp-namn{font-size:16px;font-weight:600;text-align:center;margin-top:6px;line-height:1.3}
 .sp-rutor.stor{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .sp-rutor.stor a,.sp-rutor.stor .sp-ruta{padding:16px 14px 14px;border-color:var(--linje)}
-.sp-fot{background:var(--djup);padding:48px 0 52px;color:var(--dimma)}
+.sp-fot{background:var(--skog);padding:48px 0 52px;color:var(--dimma)}
 .sp-fot-huvud{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:24px}
 .sp-fot h2{color:var(--vit);font-size:clamp(26px,3vw,34px);margin:0}
 .sp-fot .pil{color:var(--is);font-size:18px}
@@ -562,24 +563,41 @@ address{font-style:normal;margin:0 0 1em}
 /* Startsidan: genvägar, senaste nytt, sponsorer */
 .genvagar{background:var(--natt);padding:28px 0 40px}
 .gv-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gv-lista a{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:88px;height:100%;box-sizing:border-box;padding:14px 16px;border-radius:var(--radie);background:rgba(238,243,236,.08);border:1.5px solid rgba(238,243,236,.22);color:var(--vit);text-decoration:none;transition:background .15s,border-color .15s}
-.gv-lista a:hover{background:rgba(238,243,236,.16);border-color:var(--glod);color:var(--vit)}
+.gv-lista a{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:88px;height:100%;box-sizing:border-box;padding:14px 16px;border-radius:var(--radie);background:rgba(238,230,209,.08);border:1.5px solid rgba(238,230,209,.22);color:var(--vit);text-decoration:none;transition:background .15s,border-color .15s}
+.gv-lista a:hover{background:rgba(238,230,209,.16);border-color:var(--glod);color:var(--vit)}
 .gv-lista strong{font:500 22px/1.15 var(--serif)}
-.gv-lista span{font-size:16px;color:rgba(238,243,236,.82);line-height:1.35}
+.gv-lista span{font-size:16px;color:rgba(238,230,209,.82);line-height:1.35}
 .gv-lista .gv-boka a{background:var(--glod);border-color:var(--glod);color:var(--natt)}
 .gv-lista .gv-boka span{color:var(--natt)}
 .gv-fler{display:flex;flex-wrap:wrap;gap:8px 10px;margin:18px 0 0;padding:0;list-style:none}
-.gv-fler a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(238,243,236,.35);color:var(--dimma);text-decoration:none;font-weight:500}
+.gv-fler a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(238,230,209,.35);color:var(--dimma);text-decoration:none;font-weight:500}
 .gv-fler a:hover{border-color:var(--glod);color:var(--vit)}
 @media (min-width:900px){.gv-lista{grid-template-columns:repeat(4,1fr)}.gv-lista a{min-height:104px;padding:18px 20px}}
 .nytt{background:var(--vit);padding:64px 0}
 .nytt-grid{display:grid;gap:24px}
 .nytt h2{font-size:clamp(32px,4vw,46px)}
 @media (min-width:900px){.nytt-grid{grid-template-columns:1fr 1.6fr;gap:72px;align-items:start}.nytt{padding:96px 0}}
-.sponsorer-start{background:var(--djup);color:var(--dimma);padding:64px 0 72px}
+.sponsorer-start{background:var(--skog);color:var(--dimma);padding:64px 0 72px}
 .sponsorer-start h2{color:var(--vit);font-size:clamp(32px,4vw,46px)}
-.sponsorer-start .ingress{color:rgba(238,243,236,.88);max-width:46ch}
+.sponsorer-start .ingress{color:rgba(238,230,209,.88);max-width:46ch}
 .sponsorer-start .sek-huvud{margin-bottom:28px}
 .sp-rutor.start{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .sponsorer-start .knappar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:32px 0 0}
 @media (min-width:900px){.sponsorer-start{padding:104px 0 112px}}
+
+/* ---------------------------------------------------------------- entrén: sigillets kristallkula öppnas */
+/* Första besöket (per flik) börjar på en djupglasblå sida med bara sigillet. Kulan i sigillet fylls
+   av banan och växer sedan till hela skärmen. Utan JavaScript eller med "minska rörelse" syns sidan direkt. */
+.intro{display:none}
+.kula .intro{display:flex;position:fixed;inset:0;z-index:300;background:var(--natt);align-items:center;justify-content:center;cursor:pointer;
+  --x:50%;--y:45%;--r:0px;
+  -webkit-mask:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 1px));
+  mask:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 1px))}
+.intro img{width:min(62vmin,420px);height:auto;transition:transform 1.6s cubic-bezier(.7,0,.2,1),opacity 1s ease;animation:intro-in .9s cubic-bezier(.2,.7,.2,1) both}
+.intro.oppnar img{transform:scale(1.25);opacity:0;transition-delay:.15s,.35s}
+@keyframes intro-in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.kula body{overflow:hidden}
+.kula.oppen body{overflow:auto}
+/* Under och efter entrén visas bilden hel (glaskulans egen öppning används inte då) */
+.kula .entre .entre-glas{clip-path:none!important;animation:none!important}
+.kula .entre-ring{display:none}
