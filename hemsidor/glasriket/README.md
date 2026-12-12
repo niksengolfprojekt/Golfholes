@@ -55,3 +55,11 @@ period till en CSV (se instruktionerna överst i filen).
 ## Publicering
 `netlify.toml` publicerar `public/` utan byggsteg. Formulären är förberedda för Netlify Forms
 (aviseringar till info@glasriketsgk.se ställs in hos Netlify). Domänen pekas om när klubben bestämt.
+
+## Klubbens allt innehåll från gamla sajten (2026-12-11)
+- `innehall/sidor/*.md` (97 sidor) och `innehall/nyheter/*.md` (340 nyheter) är hämtade från gamla glasriketsgk.se med `verktyg/importera_gamla.py`. Bilder och dokument ligger i `tillgangar/arkiv/` (bilder krympta till 1200 px).
+- Menyn och avdelningarna styrs av `innehall/struktur.yaml` (åtta avdelningar, länkkort i stället för rullgardiner). `ersatta:` = gamla sidor som ingår i sajtens egna sidor, `bort:` = förslag att ta bort, `flyttade:` = 301-omdirigeringar (skrivs till `public/_redirects`).
+- Sponsorer: `innehall/sponsorer.yaml` (nivå huvud/hal/partner styr ordningen). Loggorna blir lika stora rutor i `public/img/sponsorer/`.
+- Banstatus-raden överst på varje sida: `banstatus.kort` i `innehall/klubbfakta.yaml`.
+- Sidorna byggs av `klubbsidor.py` + `textsida.py` (enkel markdown, bara standardbiblioteket).
+- Hålbilderna behöver Lantmäteriets underlag i `data/glasriket/` för att tees ska ritas in: `python -m golfholes hamta klubbar/glasriket`.

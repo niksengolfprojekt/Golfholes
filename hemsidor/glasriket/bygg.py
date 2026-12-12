@@ -20,9 +20,13 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 import yaml
 from PIL import Image, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import klubbsidor  # noqa: E402
 
 ROT = Path(__file__).resolve().parent
 REPO = ROT.parents[1]
@@ -52,17 +56,11 @@ ORGNR = "829502-1565"  # allabolag.se, hämtat 2026-10-24
 # ------------------------------------------------------------------------------------------
 
 ATTRIBUTION = "Underlag: Ortofoto och Markhöjdmodell ©Lantmäteriet, bearbetat, CC BY 4.0"
-MENY = [
-    ("banan/", "Banan"),
-    ("greenfee/", "Greenfee och bokning"),
-    ("bli-medlem/", "Bli medlem"),
-    ("halsponsorer/", "Hålsponsorer"),
-    ("kontakt/", "Kontakt"),
-]
 BILDHOJDER = (900, 1800)   # hålbildens två storlekar på sajten (px höjd)
 KORTHOJD = 520             # småbilden på banöversikten
 
 varningar: list[str] = []
+KS: klubbsidor.Klubbsidor | None = None   # klubbens alla textsidor, nyheter, meny och sponsorer
 
 
 def e(s) -> str:
@@ -132,15 +130,16 @@ def _i_arstid(n: int, kalla: Path, markerad: Path, arstid: str) -> Path:
     from arstid import arstidsbild
 
     mark = Image.open(markerad).convert("RGBA")
-    malning = Image.open(kalla).convert("RGBA").resize(mark.size, Image.LANCZOS)
+    malning = _frilagg(Image.open(kalla).convert("RGBA").resize(mark.size, Image.LANCZOS))
     ny = arstidsbild(malning, arstid)
     a, b = np.asarray(mark).astype(np.int16), np.asarray(malning).astype(np.int16)
-    andrat = np.abs(a - b).max(-1) > 24
+    andrat = (np.abs(a - b).max(-1) > 24) & (a[..., 3] > 0)  # genomskinliga pixlar sparas utan färg i webp
     if andrat.mean() > 0.06:   # bilden passar inte målningen (t.ex. beskuren) – hellre sommarbilden än fel
         varningar.append(f"Hål {n}: {arstid} kunde inte färgas om – sommarbilden visas")
         return markerad
     skydd = Image.fromarray((andrat * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))
     ny.paste(mark, (0, 0), skydd)
+    ny.putalpha(mark.getchannel("A"))  # samma frilägg som den markerade bilden
     cache.parent.mkdir(parents=True, exist_ok=True)
     for gammal in cache.parent.glob(f"hal-{n:02d}-{arstid}-*.webp"):
         gammal.unlink()
@@ -148,11 +147,32 @@ def _i_arstid(n: int, kalla: Path, markerad: Path, arstid: str) -> Path:
     return cache
 
 
+FRILAGG_VERSION = b"frilagg-v2"
+
+
+def _frilagg(im: Image.Image) -> Image.Image:
+    """Alla hålbilder ska vara frilagda på samma sätt. Tio av de arton målade bilderna har en
+    inbakad mörkblå bakgrund (ingen genomskinlighet) och syns då som hårda rutor bredvid de
+    frilagda. Bakgrundsfärgen läses från bildens kant och tonas bort mjukt; själva hålet rörs inte."""
+    import numpy as np
+
+    a = np.asarray(im).astype(np.float32)
+    hornen = [a[0, 0, 3], a[0, -1, 3], a[-1, 0, 3], a[-1, -1, 3]]
+    if min(hornen) < 250:  # redan frilagd
+        return im
+    kant = np.concatenate([a[:4, :, :3].reshape(-1, 3), a[-4:, :, :3].reshape(-1, 3),
+                           a[:, :4, :3].reshape(-1, 3), a[:, -4:, :3].reshape(-1, 3)])
+    bg = np.median(kant, axis=0)
+    d = np.sqrt(((a[..., :3] - bg) ** 2).sum(axis=2))
+    a[..., 3] = np.clip((d - 9.0) * (255.0 / 34.0), 0, 255)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
 def _markerad(n: int, kalla: Path) -> Path:
     """Hålbilden med tees inritade (romb + namn), sparad i cache/ så att bygget går utan Lantmäteriets data.
     Nyckeln är bildens och hålfilens innehåll: ändras någon av dem ritas bilden om."""
     halfil = KLUBB / f"hal-{n:02d}.yaml"
-    nyckel = hashlib.sha1(kalla.read_bytes() + (halfil.read_bytes() if halfil.exists() else b"")).hexdigest()[:10]
+    nyckel = hashlib.sha1(kalla.read_bytes() + (halfil.read_bytes() if halfil.exists() else b"") + FRILAGG_VERSION).hexdigest()[:10]
     cache = CACHE / f"hal-{n:02d}-{nyckel}.webp"
     if cache.exists():
         return cache
@@ -177,7 +197,7 @@ def _markerad(n: int, kalla: Path) -> Path:
             varningar.append(f"Hål {n}: kunde inte rita tees ({fel.__class__.__name__}: {fel}) – bilden visas utan tees")
     else:
         varningar.append(f"Hål {n}: Lantmäteriets data eller hålfil saknas här – bilden visas utan inritade tees")
-    im = Image.open(ut or kalla).convert("RGBA")
+    im = _frilagg(Image.open(ut or kalla).convert("RGBA"))
     if im.height > BILDHOJDER[-1]:
         im = im.resize((round(im.width * BILDHOJDER[-1] / im.height), BILDHOJDER[-1]), Image.LANCZOS)
     for gammal in CACHE.glob(f"hal-{n:02d}-*.webp"):
@@ -250,13 +270,14 @@ def statistik_skript() -> str:
 
 def sida(meta: dict, kropp: str, f: dict) -> str:
     sokvag = meta["sokvag"]
-    aktiv = sokvag.split("/")[0] + "/" if sokvag else ""
-    meny = "".join(
-        f'<li><a href="/{u}"{" aria-current=\"page\"" if aktiv == u else ""}>{n}</a></li>' for u, n in MENY)
+    stor_meny, mobil_meny = KS.meny(KS.aktiv_for(sokvag))
     robots = "" if LANSERAD else '<meta name="robots" content="noindex, nofollow">\n'
     url = DOMAN + "/" + (sokvag if sokvag != "404" else "")
     bild = meta.get("bild", "img/hal-03-inspel-1600.webp")
     adress = ", ".join(f["adress"][1:])
+    tel = f["telefon"].replace(" ", "").replace("-", "")
+    status = f.get("banstatus") or {}
+    sponsorfot = "" if (meta.get("sponsorfot") == "nej" or sokvag in ("", "404")) else KS.sponsor_fot()
     return f"""<!doctype html>
 <html lang="sv">
 <head>
@@ -277,23 +298,36 @@ def sida(meta: dict, kropp: str, f: dict) -> str:
 <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<script>try{{if(localStorage.getItem("textstorlek")==="stor")document.documentElement.classList.add("stor-text")}}catch(x){{}}</script>
+{'<script>try{if(!sessionStorage.getItem("kula")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("kula")}catch(x){}</script>' if sokvag == "" else ""}
 {statistik_skript()}</head>
 <body>
 <a class="hoppa" href="#innehall">Till innehållet</a>
+<div class="topprad">
+  <div class="inne">
+    <a class="tp-status" href="/aktuell-baninformation/"><strong>Banstatus</strong> <span>{e(status.get("kort", "Se hur banan ligger till"))}</span></a>
+    <a class="tp-tel" href="tel:{tel}"><span class="tp-dolj">Ring kansliet </span>{f["telefon"]}</a>
+    <button class="tp-text" type="button" data-textstorlek aria-pressed="false">Större text</button>
+  </div>
+</div>
 <header class="huvud">
   <div class="inne">
     <a class="marke" href="/" aria-label="{e(f["namn"])}, till startsidan">
-      <img src="/img/sigill-96.png" width="48" height="48" alt="">
+      <img class="marke-symbol" src="/img/symbol-ljus-100.png" srcset="/img/symbol-ljus-200.png 2x" width="40" height="45" alt="">
+      <img class="marke-sigill" src="/img/sigill-farg-240.png" srcset="/img/sigill-farg-360.png 1.5x" width="120" height="120" alt="">
       <span>Glasrikets <em>Golfklubb</em></span>
     </a>
-    <nav class="meny" aria-label="Huvudmeny"><ul>{meny}</ul></nav>
+    <nav class="meny" aria-label="Huvudmeny"><ul>{stor_meny}</ul></nav>
     <a class="knapp knapp-glod boka" href="{e(BOKNING_URL)}" rel="noopener">Boka starttid</a>
-    <details class="mobilmeny"><summary aria-label="Meny"><span></span></summary><ul>{meny}<li><a href="{e(BOKNING_URL)}" rel="noopener">Boka starttid</a></li></ul></details>
+    <details class="mobilmeny"><summary><span class="mm-ikon" aria-hidden="true"></span><span class="mm-ord">Meny</span></summary>
+      <div class="mm-panel"><a class="knapp knapp-glod mm-boka" href="{e(BOKNING_URL)}" rel="noopener">Boka starttid</a><ul>{mobil_meny}</ul></div>
+    </details>
   </div>
 </header>
 <main id="innehall">
 {kropp}
 </main>
+{sponsorfot}
 <footer class="fot">
   <div class="inne">
     <div class="fot-topp">
@@ -335,12 +369,10 @@ def bildtagg(h: dict, storlek: str = "stor", lazy: bool = True, klass: str = "")
 
 
 def arstid_attr(h: dict, storlek: str) -> str:
-    """Hålbildens andra årstider som data-arstid-var="srcset" osv. Skriptet byter till dagens årstid;
-    utan skript syns sommarbilden."""
+    """Hålbildens årstider som data-arstid-var="srcset" osv. (sommar också, för knapparna på hålsidan).
+    Skriptet byter till dagens årstid; utan skript syns sommarbilden."""
     ut = []
     for a, s in h["bild"].get("arstider", {}).items():
-        if a == "sommar":
-            continue
         val = [s[-1]] if storlek == "kort" else s[:-1]
         ut.append(f' data-arstid-{a}="' + ", ".join(f"/img/hal/{n} {w}w" for n, w, _ in val) + '"')
     return "".join(ut)
@@ -433,7 +465,13 @@ def hal_sida(h: dict, hal: list[dict], f: dict, oversikt: str) -> tuple[dict, st
     if h["bild"]:
         prickar = ('<p class="prickar"><span class="prick prick-rod"></span>100 m kvar till greenens mitt'
                    '<span class="prick prick-gul"></span>150 m</p>') if h["par"] > 3 else ""
-        bild = (f'<figure class="hal-bild">{bildtagg(h, lazy=False)}{prickar}'
+        val = ""
+        if len(h["bild"].get("arstider", {})) > 1:   # knappar för årstiderna (site.js byter bild med en övergång)
+            val = ('<div class="arstidsval" role="group" aria-label="Visa hålet på" hidden>'
+                   + "".join(f'<button type="button" data-val="{a}" aria-pressed="false">{t}</button>'
+                             for a, t in (("var", "Vår"), ("sommar", "Sommar"), ("host", "Höst"), ("vinter", "Vinter")))
+                   + '</div>')
+        bild = (f'<figure class="hal-bild"><div class="arstid-scen">{bildtagg(h, lazy=False)}</div>{val}{prickar}'
                 f'<figcaption>{ATTRIBUTION}</figcaption></figure>')
     else:
         bild = (f'<figure class="hal-bild hal-bild-oversikt"><a href="/banan/">{oversikt}</a>'
@@ -491,7 +529,8 @@ def medlemskort(f: dict) -> str:
 
 def tider(t: dict) -> str:
     r = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in t["tider"])
-    return f'<h3>{e(t["rubrik"])}</h3><dl class="tider">{r}</dl><p class="liten">{e(t["not"])}</p>'
+    extra = f'<p class="liten">{e(t["extra"])}</p>' if t.get("extra") else ""
+    return f'<h3>{e(t["rubrik"])}</h3><dl class="tider">{r}</dl><p class="liten">{e(t["not"])}</p>{extra}'
 
 
 def ersatt(text: str, f: dict, hal: list[dict], oversikt: str) -> str:
@@ -545,6 +584,7 @@ def ersatt(text: str, f: dict, hal: list[dict], oversikt: str) -> str:
         "mk_aktivitet": e(f["medlemskap"]["aktivitet"]),
         "mk_spelratt": e(f["medlemskap"]["spelratt"]),
         "hal_val": "".join(f"<option>Hål {h['nr']} (par {h['par']})</option>" for h in hal),
+        "gf_vinter": (f'<p class="just-nu"><strong>Just nu</strong> {e(f["greenfee"]["vinter"])}</p>' if f["greenfee"].get("vinter") else ""),
         "tider_reception": tider(f["oppettider"]["reception"]),
         "tider_kansli": tider(f["oppettider"]["kansli"]),
         "restaurang_tel": f["restaurang"]["telefon"], "restaurang_not": e(f["restaurang"]["not"]),
@@ -557,6 +597,11 @@ def ersatt(text: str, f: dict, hal: list[dict], oversikt: str) -> str:
                      "Webbplatsen samlar i dag ingen besöksstatistik.",
         "attribution": ATTRIBUTION,
         "hamtad": str(f["hamtad"]),
+        "banstatus_kort": e((f.get("banstatus") or {}).get("kort", "")),
+        "banstatus_datum": klubbsidor.datum_text((f.get("banstatus") or {}).get("datum")),
+        "senaste_nytt": KS.senaste(3),
+        "sponsorer_start": KS.sponsor_rutor("start"),
+        "antal_sponsorer": str(len(KS.sponsorer)),
     }
 
     def byt(m):
@@ -569,7 +614,70 @@ def ersatt(text: str, f: dict, hal: list[dict], oversikt: str) -> str:
 
 
 # ------------------------------------------------------------------ bygget
+def enfargslogga(kalla: Path, farg=(238, 230, 209)) -> Image.Image:
+    """Gör en sponsorlogga enhetlig enligt klubbens grafiska profil: loggans form i en färg
+    (Sand, ljus mot mörk botten), genomskinlig bakgrund, beskuren och centrerad i en ruta 360 x 180."""
+    import numpy as np
+    im = Image.open(kalla)
+    im.load()
+    rgba = im.convert("RGBA")
+    a = np.asarray(rgba).astype(np.float32)
+    alfa = a[..., 3] / 255
+    rgb = a[..., :3]
+    if alfa.min() < 0.9:
+        # Loggan har redan genomskinlig bakgrund: formen är det som syns. Vita delar på genomskinligt
+        # räknas också som form (de är gjorda för mörk botten).
+        # Mörka delar blir färg, ljusa delar försvinner (gul ruta, vit text på sköld osv.).
+        # Är loggan nästan helt ljus (gjord för mörk botten) blir hela formen färg.
+        lum = (rgb @ np.array([0.299, 0.587, 0.114])) / 255
+        tackt = alfa > 0.5
+        rr, kk = np.where(tackt)
+        tackning = tackt[rr.min():rr.max() + 1, kk.min():kk.max() + 1].mean() if len(rr) else 0
+        if tackning < 0.5 or np.median(lum[tackt]) > 0.82:
+            # Fristående form på genomskinlig botten: hela formen i en färg
+            mask = alfa
+        else:
+            mask = alfa * np.clip((0.62 - lum) / 0.25, 0, 1)
+    else:
+        kant = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+        bak = np.median(kant, axis=0)
+        avst = np.abs(rgb - bak).max(-1)
+        mask = np.clip((avst - 24) / 70, 0, 1)
+    if (mask > 0.15).any():
+        # Svaga färger (ljusblå, grå) blir lika mörka som resten
+        topp = np.percentile(mask[mask > 0.15], 95)
+        mask = np.clip(mask / max(topp, 0.05), 0, 1)
+    rader, kol = np.where(mask > 0.15)
+    if len(rader):
+        mask = mask[rader.min():rader.max() + 1, kol.min():kol.max() + 1]
+    m = Image.fromarray((mask * 255).astype(np.uint8), "L")
+    m.thumbnail((300, 120), Image.LANCZOS)
+    ut = Image.new("RGBA", (360, 180), farg + (0,))
+    lager = Image.new("RGBA", m.size, farg + (255,))
+    lager.putalpha(m)
+    ut.alpha_composite(lager, ((360 - m.width) // 2, (180 - m.height) // 2))
+    return ut
+
+
+def sponsorloggor() -> None:
+    """Sponsorernas loggor, alla i samma färg och storlek (klubbens profil)."""
+    mapp = UT / "img" / "sponsorer"
+    mapp.mkdir(parents=True, exist_ok=True)
+    for sp in KS.sponsorer:
+        kalla = ROT / sp["logga"] if sp.get("logga") else None
+        mal = UT / KS.sponsorbild(sp).lstrip("/")
+        if not kalla or not kalla.exists():
+            varningar.append(f"Sponsor {sp['namn']}: logga saknas ({sp.get('logga')}) – namnet visas i stället")
+            sp["utan_bild"] = True
+            continue
+        if mal.exists() and mal.stat().st_mtime >= max(kalla.stat().st_mtime, Path(__file__).stat().st_mtime):
+            continue
+        enfargslogga(kalla).save(mal, "WEBP", quality=90)
+
+
 def bygg() -> list[str]:
+    global KS
+    KS = klubbsidor.Klubbsidor(BOKNING_URL)
     f = las_yaml(DATA / "klubbfakta.yaml")
     hal = las_hal()
     for p in ("css", "js", "fonts"):
@@ -592,15 +700,25 @@ def bygg() -> list[str]:
     for gammal in UT.rglob("*.html"):
         gammal.unlink()
     adresser = []
+    sponsorloggor()
     sidor = [las_sida(fil) for fil in sorted(SIDOR.glob("*.html"))]
     sidor += [hal_sida(h, hal, f, oversikt) for h in hal]
+    egna = {m["sokvag"] for m, _ in sidor}
+    # Klubbens textsidor, avdelningar, nyheter och sponsorsidan. De går inte genom ersatt():
+    # texten kommer från klubben och ska visas som den är.
+    klubb = KS.avdelningssidor() + KS.textsidor() + KS.nyhetssidor() + [KS.sponsorsida()]
+    for meta, _ in klubb:
+        if meta["sokvag"] in egna:
+            raise SystemExit(f"Två sidor vill ligga på /{meta['sokvag']}/ – byt namn i innehall/struktur.yaml")
+    sidor = [(m, ersatt(k, f, hal, oversikt)) for m, k in sidor] + klubb
     for meta, kropp in sidor:
         sokvag = meta["sokvag"]
         mal = UT / "404.html" if sokvag == "404" else UT / sokvag / "index.html"
         mal.parent.mkdir(parents=True, exist_ok=True)
-        mal.write_text(sida(meta, ersatt(kropp, f, hal, oversikt), f), encoding="utf-8")
+        mal.write_text(sida(meta, kropp, f), encoding="utf-8")
         if sokvag != "404" and meta.get("karta", "ja") == "ja":
             adresser.append(DOMAN + "/" + sokvag)
+    (UT / "_redirects").write_text(KS.redirects(), encoding="utf-8")
     (UT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{a}</loc></url>\n" for a in adresser) + "</urlset>\n", encoding="utf-8")
@@ -631,7 +749,7 @@ def kontrollera(lansering: bool = False) -> list[str]:
             if 'alt="' not in img:
                 fel.append(f"{namn}: bild utan alt-text: {img[:80]}")
         for lank in re.findall(r'(?:href|src|data-src|data-bild(?:-\w+)?|data-sponsor-logga)="(/[^"#?]*)', text):
-            mal = UT / lank.lstrip("/")
+            mal = UT / unquote(lank.lstrip("/"))
             if lank.endswith("/"):
                 mal = mal / "index.html"
             if not mal.exists():
@@ -639,7 +757,7 @@ def kontrollera(lansering: bool = False) -> list[str]:
         for srcset in re.findall(r'(?:srcset|data-arstid-\w+)="([^"]+)"', text):
             for bit in srcset.split(","):
                 vag = bit.strip().split(" ")[0]
-                if vag.startswith("/") and not (UT / vag.lstrip("/")).exists():
+                if vag.startswith("/") and not (UT / unquote(vag.lstrip("/"))).exists():
                     fel.append(f"{namn}: bild saknas {vag}")
         for ord_ in ("GameBook", "Emtec", "[FYLL I", "Lorem", "TODO", "{{"):
             if ord_.lower() in text.lower():

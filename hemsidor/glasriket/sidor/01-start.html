@@ -1,42 +1,92 @@
 <!--
 titel: Glasrikets Golfklubb · Golf i naturreservatet Fylleryd, Växjö
-beskrivning: Arton hål genom naturreservatet Fylleryd, 4,5 km från Växjö centrum. Gå banan i förväg, hål för hål, och boka din starttid.
+beskrivning: En fin skogsbana med 18 hål vid Fylleryd, 4,5 km från Växjö centrum. Se banan hål för hål och boka din starttid.
 sokvag:
 bild: img/stamning-1600.webp
 -->
-<section class="scen" aria-labelledby="scen-rubrik">
-  <img class="scen-bild" src="/img/stamning-1600.webp" srcset="/img/stamning-800.webp 800w, /img/stamning-1600.webp 1600w, /img/stamning-2400.webp 2400w" sizes="100vw" width="1600" height="1073" alt="Hål 14 sett från tee: fairway i kvällssol mellan granskog och björkar" fetchpriority="high" decoding="async">
-  <div class="inne scen-inne">
-    <div class="scen-text">
-      <h1 id="scen-rubrik">Ett smycke i&nbsp;skogen</h1>
-      <p class="ingress">Arton hål genom naturreservatet Fylleryd, 4,5&nbsp;kilometer från Växjö centrum. Vid första tee har bruset redan tystnat.</p>
-      <a class="knapp knapp-glod" href="{{bokning_url}}" rel="noopener">Boka starttid</a>
+<div class="intro" data-intro aria-hidden="true"><img src="/img/sigill-kula-420.webp" srcset="/img/sigill-kula-420.webp 1x, /img/sigill-kula-840.webp 2x" width="420" height="420" alt=""></div>
+<section class="entre" aria-labelledby="entre-rubrik" data-entre>
+  <div class="entre-glas" data-entre-glas>
+    <img class="entre-bild" src="/img/stamning-1600.webp" srcset="/img/stamning-800.webp 800w, /img/stamning-1600.webp 1600w, /img/stamning-2400.webp 2400w" sizes="100vw" width="1600" height="1073" alt="Fairway i kvällssol mellan björkar och tallar, fram mot green och bunker" fetchpriority="high" decoding="async">
+  </div>
+  <span class="entre-ring" aria-hidden="true"></span>
+  <div class="inne entre-inne">
+    <h1 id="entre-rubrik"><span>Välkommen till</span> <span>Glasriket</span></h1>
+    <p class="entre-ingress">En fin skogsbana vid Fylleryd, strax utanför Växjö. Här är du välkommen, vare sig du spelar din första runda eller din&nbsp;tusende.</p>
+    <p class="entre-knappar"><a class="knapp knapp-glod" href="{{bokning_url}}" rel="noopener">Boka starttid</a> <a class="pil pil-ljus" href="#kartan">Se banan</a></p>
+  </div>
+</section>
+
+<nav class="genvagar" aria-label="Genvägar">
+  <div class="inne">
+    <ul class="gv-lista">
+      <li class="gv-boka"><a href="{{bokning_url}}" rel="noopener"><strong>Boka starttid</strong><span>I Min Golf</span></a></li>
+      <li><a href="/aktuell-baninformation/"><strong>Banstatus</strong><span>{{banstatus_kort}}</span></a></li>
+      <li><a href="/tavlingar/"><strong>Tävlingar</strong><span>Kalender och resultat</span></a></li>
+      <li class="gv-senior"><a href="/senior/"><strong>Seniorgolf</strong><span>Tävlingar, matchspel och resor</span></a></li>
+      <li><a href="/restaurang/"><strong>Restaurangen</strong><span>Meny och öppettider</span></a></li>
+    </ul>
+    <ul class="gv-fler">
+      <li><a href="/greenfee/">Greenfee</a></li>
+      <li><a href="/pay-play-banan/">12-hålsbanan</a></li>
+      <li><a href="/utbildningar/">Grönt kort</a></li>
+      <li><a href="/grupptraning/">Gruppträning</a></li>
+      <li><a href="/ungdom/">Ungdomsträning</a></li>
+      <li><a href="/fotbollsgolf-18-hal/">Fotbollsgolf</a></li>
+      <li><a href="/bli-medlem/">Bli medlem</a></li>
+      <li><a href="/hjartstartare/">Hjärtstartare</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="nytt" aria-labelledby="nytt-rubrik">
+  <div class="inne nytt-grid">
+    <div>
+      <h2 id="nytt-rubrik">Senaste nytt</h2>
+      <p class="ingress">Från tävlingar, seniorer, ungdom och banan.</p>
+      <p><a class="pil" href="/nyheter/">Alla nyheter</a></p>
+    </div>
+    {{senaste_nytt}}
+  </div>
+</section>
+
+<section class="bana" id="kartan" aria-labelledby="bana-rubrik">
+  <div class="inne bana-grid">
+    <div class="bana-topp" data-visa>
+      <h2 id="bana-rubrik">Banan, hål för&nbsp;hål</h2>
+      <p class="ingress" data-arstid-text
+         data-text-var="Så här ser banan ut på våren. Tryck på ett hål och se hur det ser ut innan du spelar."
+         data-text-host="Så här ser banan ut på hösten. Tryck på ett hål och se hur det ser ut innan du spelar."
+         data-text-vinter="Banan vilar över vintern. Tryck på ett hål och se hur det ser ut, så är du redo till våren.">Tryck på ett hål och se hur det ser ut innan du spelar.</p>
+      <p class="bana-knappar"><a class="pil" href="/banan/">Se alla 18 hål</a></p>
+    </div>
+    <div class="karta-bild bana-bild" data-karta>
+      <div class="karta-zoom" data-karta-zoom>
+      <img class="karta-lager aktiv" data-lager="sommar" src="/img/karta-sommar-1200.webp" srcset="/img/karta-sommar-1200.webp 800w, /img/karta-sommar-2000.webp 1334w" sizes="(min-width: 900px) 50vw, 92vw" width="800" height="1200" alt="Glasrikets 18-hålsbana ovanifrån, med hålens nummer" loading="lazy" decoding="async">
+      <img class="karta-lager" data-lager="var" data-src="/img/karta-var-1200.webp" data-srcset="/img/karta-var-1200.webp 800w, /img/karta-var-2000.webp 1334w" sizes="(min-width: 900px) 50vw, 92vw" width="800" height="1200" alt="Glasrikets 18-hålsbana ovanifrån på våren, med hålens nummer" decoding="async">
+      <img class="karta-lager" data-lager="host" data-src="/img/karta-host-1200.webp" data-srcset="/img/karta-host-1200.webp 800w, /img/karta-host-2000.webp 1334w" sizes="(min-width: 900px) 50vw, 92vw" width="800" height="1200" alt="Glasrikets 18-hålsbana ovanifrån på hösten, med hålens nummer" decoding="async">
+      <img class="karta-lager" data-lager="vinter" data-src="/img/karta-vinter-1200.webp" data-srcset="/img/karta-vinter-1200.webp 800w, /img/karta-vinter-2000.webp 1334w" sizes="(min-width: 900px) 50vw, 92vw" width="800" height="1200" alt="Glasrikets 18-hålsbana ovanifrån i snö, med hålens nummer" decoding="async">
+      {{karta_pins}}
+      </div>
+      <button class="karta-ut" type="button" data-karta-ut hidden>Visa hela banan</button>
+    </div>
+    <div class="bana-panel">
+      <div class="karta-hal" data-karta-hal aria-live="polite">
+        <p class="karta-hal-tom">En ängs- och skogsbana på par {{par}} och {{total}}&nbsp;meter, 4,5&nbsp;kilometer från Växjö. Rundan startar med ett kort par 5 vid klubbhuset och slutar där. Däremellan spelar du genom skogen, förbi några dammar och över vattnet på hål&nbsp;17, som många tycker är banans&nbsp;finaste.</p>
+      </div>
+      <div class="sponsorruta" data-sponsorruta hidden></div>
     </div>
   </div>
 </section>
 
-<section class="karta" id="kartan" aria-labelledby="karta-rubrik">
-  <div class="inne karta-grid">
-    <div class="karta-text" data-visa>
-      <h2 id="karta-rubrik">Gå rundan i förväg</h2>
-      <p class="ingress" data-arstid-text
-         data-text-var="Vitsipporna är på väg upp i Fylleryd. Tryck på ett hål och se hur det spelas."
-         data-text-host="Björkarna längs hål 14 har gått i guld. Tryck på ett hål och se hur det spelas."
-         data-text-vinter="Banan vilar under snön och väntar på våren. Tryck på ett hål och planera säsongens första runda.">Långa kvällar och fairways i solnedgång. Tryck på ett hål och se hur det spelas.</p>
-      <div class="karta-hal" data-karta-hal aria-live="polite">
-        <p class="karta-hal-tom">Arton hål, par {{par}}, {{total}}&nbsp;meter från de bakre tee. Hål 14 har banans svåraste utslag.</p>
-      </div>
-      <div class="sponsorruta" data-sponsorruta hidden></div>
-      <p class="mer"><a class="pil" href="/banan/">Alla 18 hål</a></p>
-    </div>
-    <div class="karta-bild" data-karta>
-      <img class="karta-lager aktiv" data-lager="sommar" src="/img/karta-sommar-1200.webp" srcset="/img/karta-sommar-1200.webp 800w, /img/karta-sommar-2000.webp 1334w" sizes="(min-width: 900px) 46vw, 92vw" width="800" height="1200" alt="Glasrikets 18-hålsbana ovanifrån, med hålens nummer" loading="lazy" decoding="async">
-      <img class="karta-lager" data-lager="var" data-src="/img/karta-var-1200.webp" data-srcset="/img/karta-var-1200.webp 800w, /img/karta-var-2000.webp 1334w" sizes="(min-width: 900px) 46vw, 92vw" width="800" height="1200" alt="Glasrikets 18-hålsbana ovanifrån på våren, med hålens nummer" decoding="async">
-      <img class="karta-lager" data-lager="host" data-src="/img/karta-host-1200.webp" data-srcset="/img/karta-host-1200.webp 800w, /img/karta-host-2000.webp 1334w" sizes="(min-width: 900px) 46vw, 92vw" width="800" height="1200" alt="Glasrikets 18-hålsbana ovanifrån på hösten, med hålens nummer" decoding="async">
-      <img class="karta-lager" data-lager="vinter" data-src="/img/karta-vinter-1200.webp" data-srcset="/img/karta-vinter-1200.webp 800w, /img/karta-vinter-2000.webp 1334w" sizes="(min-width: 900px) 46vw, 92vw" width="800" height="1200" alt="Glasrikets 18-hålsbana ovanifrån i snö, med hålens nummer" decoding="async">
-      {{karta_pins}}
+<section class="alla" aria-labelledby="alla-rubrik">
+  <div class="inne">
+    <div class="alla-huvud" data-visa>
+      <h2 id="alla-rubrik">Alla 18&nbsp;hål</h2>
+      <a class="pil" href="/banan/">Hela banan</a>
     </div>
   </div>
+  <div class="alla-rull" data-hal-rad data-visa>{{alla_hal}}</div>
 </section>
 
 <section class="natur" aria-labelledby="natur-rubrik">
@@ -45,9 +95,9 @@ bild: img/stamning-1600.webp
       <img src="/img/parken-800.webp" srcset="/img/parken-800.webp 800w, /img/parken-1600.webp 1600w" sizes="(min-width: 900px) 56vw, 100vw" width="800" height="537" alt="Öppet parklandskap med ekar och tallar i kvällssol på banan" loading="lazy" decoding="async">
     </figure>
     <div class="natur-text" data-visa>
-      <h2 id="natur-rubrik">Skogen sätter takten</h2>
-      <p>På våren breder vitsipporna ut sig, och ett slag i ruffen känns lättare när doften av liljekonvalj ligger över fairway. Stengärdsgårdar, enbuskar, ek och bok skiljer hålen åt, och djuren betar i hagarna intill.</p>
-      <p>Lyft blicken mellan slagen. Ofta glider en rovfågel över landskapet.</p>
+      <h2 id="natur-rubrik">Skog, äng och&nbsp;vitsippor</h2>
+      <p>Stengärdsgårdar, ek och bok skiljer hålen åt. På våren blommar vitsippor och liljekonvaljer längs hålen.</p>
+      <p>Med lite tur ser du en rovfågel över banan medan du väntar på&nbsp;bollen.</p>
     </div>
   </div>
 </section>
@@ -56,21 +106,32 @@ bild: img/stamning-1600.webp
   <div class="inne">
     <ul class="vagval">
       <li data-visa>
-        <h2>18 hål från {{gf_fran}} på vardagar</h2>
-        <p>Välkommen som gäst på 18-hålsbanan eller {{pay_play}}. Medlemmar i elva samarbetsklubbar får 20&nbsp;% rabatt.</p>
-        <a class="pil" href="/greenfee/">Greenfee och bokning</a>
+        <h2>Spela hos&nbsp;oss</h2>
+        <p>18 hål från {{gf_fran}} på vardagar. Är du medlem i någon av elva samarbetsklubbar får du 20&nbsp;% rabatt.</p>
+        <a class="pil" href="/greenfee/">Se greenfee och boka</a>
       </li>
       <li data-visa>
-        <h2>En hemmabana för hela familjen</h2>
-        <p>Från knattegolf till senior, med eller utan spelrätt. Betala på en gång eller i åtta delar via autogiro.</p>
+        <h2>Bli en av&nbsp;oss</h2>
+        <p>Hos oss finns plats för alla, från knattar till seniorer och fredagsgänget. Betala direkt eller i åtta delar via autogiro.</p>
         <a class="pil" href="/bli-medlem/">Bli medlem</a>
       </li>
       <li data-visa>
-        <h2>Ge ert företag ett eget hål</h2>
-        <p>Som hålsponsor syns ni på teeskylten, på hålets egen sida och i klubbens kanaler, hela säsongen.</p>
-        <a class="pil" href="/halsponsorer/">Hålsponsorer</a>
+        <h2>Ert namn på ett hål</h2>
+        <p>Som hålsponsor syns ni på teeskylten, på hålets egen sida och i klubbens kanaler hela säsongen. Och ni stöttar klubben på köpet.</p>
+        <a class="pil" href="/halsponsorer/">Om hålsponsorer</a>
       </li>
     </ul>
+  </div>
+</section>
+
+<section class="sponsorer-start" aria-labelledby="sponsorer-rubrik">
+  <div class="inne">
+    <div class="sek-huvud">
+      <h2 id="sponsorer-rubrik">Tack till våra&nbsp;sponsorer</h2>
+      <p class="ingress">{{antal_sponsorer}} företag stöttar Glasriket. Handla gärna hos dem, de ställer upp för&nbsp;klubben.</p>
+    </div>
+    {{sponsorer_start}}
+    <p class="knappar"><a class="knapp knapp-glod" href="/halsponsorer/">Ert namn på ett hål</a> <a class="pil pil-ljus" href="/sponsorer/">Om våra sponsorer</a></p>
   </div>
 </section>
 

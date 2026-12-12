@@ -1,0 +1,185 @@
+# Sajtens meny och avdelningar. Varje avdelning får en egen sida (/<sokvag>/) med stora länkkort
+# till sina sidor, så att ingen behöver leta i små rullgardinsmenyer.
+#   sida: <namn>   en textsida ur innehall/sidor/<namn>.md (adressen blir /<namn>/, samma som på gamla sajten)
+#   lank: <adress> en av sajtens egna sidor eller en extern sida, med namn:
+# Sidor som inte står här byggs ändå (så att gamla länkar fungerar) men syns inte i menyn.
+avdelningar:
+  - sokvag: spela
+    namn: Spela golf
+    ingress: Boka tid, se hur banan ligger till och läs reglerna innan du går ut.
+    sidor:
+      - {lank: "BOKNING", namn: "Boka starttid", text: "Boka i Min Golf"}
+      - {sida: "aktuell-baninformation", namn: "Banstatus", text: "Är banan öppen? Vad gäller just nu?"}
+      - {lank: "/greenfee/", namn: "Greenfee och bokning", text: "Priser, betalning och bokningsregler"}
+      - {lank: "/banan/", namn: "Banguide", text: "Alla 18 hål med tees, längder och pro:ns råd"}
+      - {sida: "18-halsbanan", namn: "Vår bana – en ”Lisa för själen”"}
+      - {sida: "vara-banor", namn: "Slope och scorekort"}
+      - {sida: "lokala-regler", namn: "Lokala regler"}
+      - {sida: "tillfalliga-lokala-regler", namn: "Tillfälliga lokala regler"}
+      - {sida: "tidbokning", namn: "Regler för tidsbokning"}
+      - {sida: "boka-speltid", namn: "Om bokning av starttid"}
+      - {sida: "pay-play-banan", namn: "12-hålsbanan (Pay & Play)"}
+      - {sida: "lokala-regler-12-halsbanan", namn: "Lokala regler 12-hålsbanan"}
+      - {sida: "tillfalliga-lokala-regler-12-halsbanan", namn: "Tillfälliga lokala regler 12-hålsbanan"}
+      - {sida: "fotbollsgolf-18-hal", namn: "Fotbollsgolf"}
+      - {sida: "rangen", namn: "Rangen"}
+      - {sida: "golfregler", namn: "Regler och handicap"}
+      - {lank: "https://mingolf.golf.se/", namn: "Min Golf"}
+  - sokvag: besok
+    namn: Besök oss
+    ingress: Allt för dig som gästar Glasriket – mat, golfbil, laddning och boende.
+    sidor:
+      - {sida: "restaurang", namn: "Restaurangen"}
+      - {lank: "/greenfee/", namn: "Greenfee"}
+      - {sida: "proshop", namn: "Proshop"}
+      - {sida: "golfbilar-och-vagnar", namn: "Golfbilar och vagnar"}
+      - {sida: "elbilsladdning", namn: "Elbilsladdning"}
+      - {sida: "husbil-och-husvagnsparkering", namn: "Husbil- och husvagnsparkering"}
+      - {sida: "bra-boende", namn: "Bra boende"}
+      - {lank: "/kontakt/", namn: "Hitta hit och öppettider"}
+      - {lank: "https://www.golfhuset.com/", namn: "Shop (Golfhuset)"}
+  - sokvag: tavlingar-och-serier
+    namn: Tävlingar
+    ingress: Tävlingskalender, bestämmelser och seriespel.
+    sidor:
+      - {sida: "tavlingar", namn: "Tävlingskalender"}
+      - {sida: "tavlingsbestammelser", namn: "Tävlingsbestämmelser"}
+      - {sida: "seriespel", namn: "Seriespel"}
+      - {sida: "klubbmastare", namn: "Klubbmästare"}
+      - {sida: "hole-in-one-2", namn: "Hole-in-one"}
+      - {sida: "sommarcupen", namn: "Sommarcupen"}
+      - {sida: "sasongens-tavlingar-dam", namn: "Säsongens tävlingar dam"}
+      - {sida: "golfens-dag", namn: "Golfens dag"}
+      - {sida: "tavlingar-historik", namn: "Tävlingar – historik"}
+    grupper:
+      - namn: Seriespel per klass
+        sidor:
+          - {sida: "herrar", namn: "Herrar elit"}
+          - {sida: "damer-elit", namn: "Damer elit"}
+          - {sida: "d30", namn: "D30"}
+          - {sida: "seriespel-d50", namn: "D50"}
+          - {sida: "seriespel-d70", namn: "D70"}
+          - {sida: "h50", namn: "H50"}
+          - {sida: "h60", namn: "H60"}
+          - {sida: "h70", namn: "H70"}
+          - {sida: "h80", namn: "H80"}
+  - sokvag: traning
+    namn: Träning och kurser
+    ingress: Grönt kort, lektioner, gruppträning och simulator hos klubbens pro.
+    sidor:
+      - {sida: "utbildningar", namn: "Utbildning – Grönt kort"}
+      - {sida: "privatlektioner", namn: "Privatlektioner"}
+      - {sida: "grupptraning", namn: "Gruppträning"}
+      - {sida: "golfsimulator", namn: "Golfsimulator"}
+      - {sida: "custom-fitting", namn: "Custom fitting"}
+      - {sida: "om-oss", namn: "Om pro:n"}
+      - {sida: "resor-pro", namn: "Resor med pro:n"}
+  - sokvag: ungdom
+    namn: Ungdom
+    inledning: ungdomssidan
+    ingress: Träning, tävling och gemenskap för barn och ungdomar.
+    sidor:
+      - {sida: "traningstider", namn: "Träningstider och anmälan"}
+      - {sida: "ungdom-avgifter", namn: "Avgifter"}
+      - {sida: "traningsgrupper-info", namn: "Träningsgrupperna"}
+      - {sida: "golflager", namn: "Golfläger"}
+      - {sida: "teen-cup", namn: "Teen Cup"}
+      - {sida: "teen-tour", namn: "Svenska Juniortouren"}
+      - {sida: "pga-junior-proam", namn: "PGA Junior ProAm"}
+      - {sida: "ungdom-gront-kort", namn: "Grönt kort för ungdomar"}
+      - {sida: "ungdom-bildarkiv", namn: "Bildarkiv"}
+      - {sida: "traning-ungdom", namn: "Anmälda till träning"}
+      - {sida: "anmalan-till-traning", namn: "Anmälan till träning"}
+      - {sida: "ungdomsinlagg", namn: "Ungdomsinlägg"}
+      - {sida: "ungdom-kontakta", namn: "Kontakta ungdomssektionen"}
+  - sokvag: senior
+    namn: Seniorer
+    inledning: seniorsidan
+    ingress: Seniorgolf, matchspel, resor och veckans tävlingar.
+    sidor:
+      - {sida: "git-lankar-senior", namn: "Tävlingskalender senior"}
+      - {sida: "matchspelet", namn: "Matchspelet senior"}
+      - {sida: "onsdagsgolf", namn: "Onsdagsgolf"}
+      - {sida: "torsdagsgolf", namn: "Torsdagsgolf"}
+      - {sida: "flaggtavling-2", namn: "Flaggtävling"}
+      - {sida: "kristallcupen", namn: "Kristall- och Diamantcup"}
+      - {sida: "ronneby", namn: "Glasriket – Ronneby Cup"}
+      - {sida: "gubbaklubban", namn: "Gubbaklubban"}
+      - {sida: "seriespel-70-80", namn: "Seriespel 70–80"}
+      - {sida: "vintercupen", namn: "Vintergolf"}
+      - {sida: "senior-dam-info", namn: "Senior dam – information"}
+      - {sida: "seniorkommittens-ledamoter", namn: "Kontakta herrarna"}
+      - {sida: "seniorkommitten-damer-ledamot", namn: "Kontakta damerna"}
+      - {sida: "seniorkommitten-damer", namn: "Seniorkommittén damer"}
+      - {sida: "minnesanteckningar-protokoll", namn: "PM och protokoll"}
+      - {sida: "resor", namn: "Resor"}
+  - sokvag: klubben
+    namn: Klubben
+    ingress: Nyheter, medlemskap, styrelse, kommittéer och dokument.
+    sidor:
+      - {lank: "/nyheter/", namn: "Nyheter", text: "Senaste nytt från klubben"}
+      - {lank: "/bli-medlem/", namn: "Bli medlem"}
+      - {lank: "/sponsorer/", namn: "Våra sponsorer"}
+      - {lank: "/kontakt/", namn: "Kontakta oss"}
+      - {sida: "klubbinformation", namn: "Klubbinformation"}
+      - {sida: "fortroendevalda", namn: "Förtroendevalda"}
+      - {sida: "dokument", namn: "Dokument"}
+      - {sida: "hjartstartare", namn: "Hjärtstartare"}
+      - {sida: "golfhaftet-3", namn: "Golfamore (golfhäftet)"}
+      - {sida: "glasriketsgk-vision-50-50", namn: "Vision 50/50"}
+      - {sida: "vision-2025", namn: "Vision 2025"}
+      - {sida: "bildgalleri", namn: "Videos och bilder"}
+      - {sida: "glasrikets-gk-i-media", namn: "Glasrikets GK i media"}
+      - {sida: "ovriga-klubbdokument", namn: "Övriga klubbdokument"}
+      - {sida: "kalender-2", namn: "Kalender"}
+      - {sida: "for-att-fa-nyhetsbrev", namn: "Nyhetsbrev"}
+      - {sida: "inspiration", namn: "Inspiration"}
+      - {sida: "service-och-klimats-gubben", namn: "Service och klimat – ”Gubben”"}
+    grupper:
+      - namn: Kommittéer
+        sidor:
+          - {sida: "banutvecklingskommitten", namn: "Banutveckling"}
+          - {sida: "banvardar", namn: "Banvärd"}
+          - {sida: "fastighetskommitten", namn: "Fastighet"}
+          - {sida: "medlemskommitten", namn: "Medlem"}
+          - {sida: "miljokommitten", namn: "Miljö"}
+          - {sida: "off-course", namn: "Off Course"}
+          - {sida: "regel-hcpkommitten", namn: "Regel och Hcp"}
+          - {lank: "/senior/", namn: "Senior"}
+          - {sida: "tavlingskommitten", namn: "Tävling"}
+          - {sida: "ungdom-kontakta", namn: "Ungdom"}
+  - sokvag: sponsorer
+    namn: Sponsorer
+    egen: true
+
+# Gamla adresser som nu har en ny plats (blir 301-omdirigeringar i _redirects)
+flyttade:
+  /kontakta-oss/: /kontakt/
+  /vagbeskrivning/: /kontakt/
+  /haloversikt/: /banan/
+  /vara-sponsorer/: /sponsorer/
+  /sponsorpaket/: /halsponsorer/
+  /ungdomssidan/: /ungdom/
+  /seniorsidan/: /senior/
+  /seniorsidan/seriespel-70-80/: /seriespel-70-80/
+  /klubbmeddelande/: /nyheter/
+  /category/nyheter/: /nyheter/
+  /start/: /
+  /medlemsansokan/: /bli-medlem/
+  /pro-och-shop/: /proshop/
+
+# Externa tjänster som visas inne på en sida (samma som på gamla sajten)
+inbaddningar:
+  tavlingar: '<script src="https://scores.golfbox.dk/api/js/schedule/customerid/629/language/1053/template/GITWidget"></script>'
+
+# Gamla sidor vars innehåll nu finns i en av sajtens egna sidor (byggs inte som textsida, adressen leds om)
+ersatta: [greenfee, bli-medlem, medlemsansokan, kontakta-oss, vagbeskrivning, haloversikt, sponsorpaket,
+          vara-sponsorer, start, klubbmeddelande, pro-och-shop]
+
+# Sidor som inte byggs: gammalt eller internt (lista för klubben att godkänna)
+bort:
+  - riktlinjer-ang-coronavirus    # Information i Coronatider (2021)
+  - utbildning                    # Nybörjarutbildning 2020, ersatt av utbildningar
+  - x-test_rka                    # testsida
+  - guide-for-skribenter-pa-glasrikets-gks-hemsida  # intern guide för gamla WordPress
+  - om-indexering                 # 2021, ersatt av Regler och handicap
