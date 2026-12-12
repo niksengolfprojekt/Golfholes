@@ -23,7 +23,7 @@
     - "Då återstår ungefär 120 meter till en green som sluttar åt höger."
   slutrad: "Högersidan fram till dammen är rött pliktområde."
 3:
-  rubrik: "Frestelsen heter 240 meter"
+  rubrik: "Kort par 4 med högersväng"
   beskrivning: "Ett kort par 4 som svänger höger mot en liten green med bunkrar. Out följer högersidan. Att gena kräver cirka 240 meter i luften. Ett rakt utslag på 170 meter ger ett inspel på 100."
   rad:
     - "Den långtslående genar mot greenen, men det kräver en carry på cirka 240 meter."
@@ -72,14 +72,14 @@
     - "Framme vid greenen blir det ganska smalt. Placera transportslaget med precision."
   slutrad: "Väl framme väntar en snäll green."
 10:
-  rubrik: "Läs flaggan, känn vinden"
+  rubrik: "Långt par 3 ut ur skogen"
   beskrivning: "Ett långt par 3 ut ur skogen. Greenen är smal och över 40 meter lång, med bunkrar på sidan och bakom. Flaggan kan skilja flera klubbor, så kolla den och vinden innan du väljer."
   rad:
     - "Ett bra korthål. Ta reda på var pinnen står innan du väljer klubba."
     - "Känn efter hur vinden rör sig innan du slår."
   slutrad: "Greenen är väl inbunkrad."
 11:
-  rubrik: "Nålsögat från tee"
+  rubrik: "Smalt från tee"
   beskrivning: "Utslaget går genom en smal ränna mellan träden. Efter dungarna öppnar hålet upp sig med gott om plats på båda sidor. Greenen är liten och upphöjd, så inspelet kräver rätt längd."
   rad:
     - "Väldigt smalt från tee, men efter dungarna finns det mycket plats på båda sidor."
@@ -124,7 +124,7 @@
   slutrad: "Snäll green."
   obs: "Säkerhet: slå ut bara när blixtlampan framme till höger är släckt. Tänd lampan när du lämnat tee – den sitter på högersidan cirka 110 meter från tee 49. Släck den med knappen innan du går in på greenen; knappen sitter före vägen mot hål 17."
 17:
-  rubrik: "Signaturhålet över vattnet"
+  rubrik: "Över vattnet mot green"
   beskrivning: "Banans signaturhål. Ett kort par 3 över vatten, förbi en liten ö med träd i dammen, mot en green med vatten till vänster, framför och bakom. Med rätt klubba är par inom räckhåll."
   rad:
     - "Banans signaturhål. Rätt längd och riktning, så gör du ett säkert par."

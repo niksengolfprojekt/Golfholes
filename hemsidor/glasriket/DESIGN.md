@@ -26,7 +26,7 @@ Registrerad i `hemsidor/designregister.yaml` (riktning `arstiderna`, toppbild `g
 0. **Öppningen (Eric 2026-12-11):** första besöket per flik börjar på en djupglasblå sida med bara sigillet.
    Kristallkulan fylls med banan och växer till entrén. Hoppas över vid klick och vid `prefers-reduced-motion`.
 1. **Entrén (helskärm, Eric 2026-10-31, låst 2026-11-01):** kulan öppnas till helbild, ett ljusskimmer drar genom
-   glaset och bilden glider långsammare än sidan. Rubriken "Nära Växjö. Djupt i skogen.", ingressen om
+   glaset och bilden glider långsammare än sidan. Rubriken "Välkommen till Glasriket" (Eric 2026-12-12: ödmjuk, familjär, inbjudande ton, inte högtravande), ingressen om
    björkarna, "Boka starttid" och "Se banan". Ingen "Välkommen hem"-rad (struken), ingen versalrad, inga
    textskuggor. Bilden byts mot klubbens eget foto i `forbered.py` (STAMNINGSBILD).
 2. **Banan:** rubrik, en mening som byts efter årstid och "Se alla 18 hål" bredvid kartan. Siffrorna tänds en
