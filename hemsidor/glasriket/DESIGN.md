@@ -40,7 +40,9 @@ Registrerad i `hemsidor/designregister.yaml` (riktning `arstiderna`, toppbild `g
 6. **Hitta hit** med öppettider.
 
 ## Årstider
-- Vår april–maj, sommar juni–augusti, höst september–oktober; november–mars visas vårbilderna, aldrig vinter (Eric 2026-11-01, i `site.js`).
+- Efter datum i `site.js`: vinter december–februari, vår mars–maj, sommar juni–augusti, höst september–november (Eric 2026-12-12: alla fyra årstider, vinter nu; ersätter "ingen vinterbana" från 2026-11-01).
+- Hålsidorna har knappar Vår/Sommar/Höst/Vinter under hålbilden. Den nya årstiden växer fram genom bilden (WebGL, ljusa partier först, ~1,7 s); formen står still. Lugnt läge: direkt byte, utan WebGL: kort övertoning. Valet följer med resten av besöket.
+- Hålbilderna är stil B "ritad" (Eric 2026-12-12) i `klubbar/glasriket/halbilder/hal-NN-malad.webp`; stil A finns i git och i `/mnt/project-files/glasriket/halbilder-stil-a/`. Hål 2: hindret mitt på är ett vattenhinder med liggande granitstolpar, ingen bäck.
 - Byts av skriptet: kartan, hålbilderna på alla sidor och kartans ingress. Utan skript syns sommaren.
 - Granskning: lägg till `?arstid=var|sommar|host|vinter` i adressen; valet gäller resten av besöket.
 - Hålbilderna färgas om i koden (`arstid.py`): varje pixel behåller plats och ljushet, bara kulören byts efter

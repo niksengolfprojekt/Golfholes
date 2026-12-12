@@ -199,6 +199,13 @@ address{font-style:normal;margin:0 0 1em}
 .hal-text{grid-area:info}
 .hal-bild img{max-height:72vh;width:auto;object-fit:contain}
 .hal-bild figcaption{text-align:center;max-width:40ch}
+.arstid-scen{position:relative;display:flex;justify-content:center;max-width:100%;background:radial-gradient(ellipse at 50% 45%,rgba(156,201,195,.14),transparent 70%),var(--natt);border-radius:var(--radie);padding:16px 18px}
+.arstid-duk{position:absolute;pointer-events:none}
+.arstidsval{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+.arstidsval[hidden]{display:none}
+.arstidsval button{font:600 15px/1 var(--sans);min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(16,32,46,.28);background:transparent;color:var(--natt);cursor:pointer}
+.arstidsval button:hover{border-color:var(--glod)}
+.arstidsval button[aria-pressed="true"]{background:var(--natt);border-color:var(--natt);color:#fff}
 .hal-bild-oversikt a{display:block;max-width:420px;background:#FAF6EE;border-radius:var(--radie);padding:10px}
 .prickar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;font-size:15px;color:var(--text-2);margin:12px 0 0}
 .prick{width:11px;height:11px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(16,32,46,.2)}
@@ -239,7 +246,7 @@ address{font-style:normal;margin:0 0 1em}
   .hal{padding:40px 0 96px}
   .hal-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr;grid-template-areas:"bild huvud" "bild info";column-gap:72px;row-gap:28px;align-items:start}
   .hal-bild{position:sticky;top:92px}
-  .hal-bild img{max-height:calc(100vh - 170px)}
+  .hal-bild img{max-height:calc(100vh - 250px)}
 }
 
 /* priser */

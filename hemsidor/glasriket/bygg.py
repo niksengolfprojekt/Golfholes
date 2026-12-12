@@ -369,12 +369,10 @@ def bildtagg(h: dict, storlek: str = "stor", lazy: bool = True, klass: str = "")
 
 
 def arstid_attr(h: dict, storlek: str) -> str:
-    """Hålbildens andra årstider som data-arstid-var="srcset" osv. Skriptet byter till dagens årstid;
-    utan skript syns sommarbilden."""
+    """Hålbildens årstider som data-arstid-var="srcset" osv. (sommar också, för knapparna på hålsidan).
+    Skriptet byter till dagens årstid; utan skript syns sommarbilden."""
     ut = []
     for a, s in h["bild"].get("arstider", {}).items():
-        if a == "sommar":
-            continue
         val = [s[-1]] if storlek == "kort" else s[:-1]
         ut.append(f' data-arstid-{a}="' + ", ".join(f"/img/hal/{n} {w}w" for n, w, _ in val) + '"')
     return "".join(ut)
@@ -467,7 +465,13 @@ def hal_sida(h: dict, hal: list[dict], f: dict, oversikt: str) -> tuple[dict, st
     if h["bild"]:
         prickar = ('<p class="prickar"><span class="prick prick-rod"></span>100 m kvar till greenens mitt'
                    '<span class="prick prick-gul"></span>150 m</p>') if h["par"] > 3 else ""
-        bild = (f'<figure class="hal-bild">{bildtagg(h, lazy=False)}{prickar}'
+        val = ""
+        if len(h["bild"].get("arstider", {})) > 1:   # knappar för årstiderna (site.js byter bild med en övergång)
+            val = ('<div class="arstidsval" role="group" aria-label="Visa hålet på" hidden>'
+                   + "".join(f'<button type="button" data-val="{a}" aria-pressed="false">{t}</button>'
+                             for a, t in (("var", "Vår"), ("sommar", "Sommar"), ("host", "Höst"), ("vinter", "Vinter")))
+                   + '</div>')
+        bild = (f'<figure class="hal-bild"><div class="arstid-scen">{bildtagg(h, lazy=False)}</div>{val}{prickar}'
                 f'<figcaption>{ATTRIBUTION}</figcaption></figure>')
     else:
         bild = (f'<figure class="hal-bild hal-bild-oversikt"><a href="/banan/">{oversikt}</a>'
